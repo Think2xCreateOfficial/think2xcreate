@@ -259,7 +259,7 @@ export const RecentWorks = () => {
 
   return (
     <section
-      className="py-6 bg-[#FAFAFA] border-t border-gray-100 select-none overflow-hidden"
+      className="py-10 sm:py-12 bg-[#FAFAFA] border-t border-gray-100 select-none overflow-hidden"
       id="recent-works"
       aria-label="Our Recent Work"
     >
@@ -280,7 +280,7 @@ export const RecentWorks = () => {
         </div>
 
         {/* ── 2. Showcase Box with Arrow Controls & Stable Layout Height ───── */}
-        <div className="bg-white border border-gray-200/80 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xs mb-8 transition-all duration-300 min-h-[420px] flex flex-col justify-between">
+        <div className="bg-white border border-gray-200/80 rounded-3xl p-4 sm:p-8 lg:p-10 shadow-xs mb-8 transition-all duration-300 min-h-[340px] sm:min-h-[420px] flex flex-col justify-between">
 
           {/* Header Bar with Slide Title & Manual Arrow Controls */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-100 pb-4 mb-6 gap-4">
@@ -345,7 +345,7 @@ export const RecentWorks = () => {
         <div className="text-center">
           <button
             onClick={() => navigate('/our-work')}
-            className="inline-flex items-center gap-2 bg-yellow-400 hover:bg-bg-yellow-500 text-black font-extrabold px-8 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer text-sm"
+            className="inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-black font-extrabold px-6 sm:px-8 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer text-sm max-w-full"
           >
             <span>View Full Details in Our Works</span>
             <ArrowRight className="w-4 h-4" />

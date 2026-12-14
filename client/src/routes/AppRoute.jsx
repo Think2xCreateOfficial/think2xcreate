@@ -26,9 +26,9 @@ function AppRoute() {
   return (
     <ErrorBoundary>
       <ScrollToTop />
-      <div className='bg-white'>
+      <div className='bg-white overflow-x-clip w-full'>
         <Navbar />
-        <main className='min-h-screen'>
+        <main className='min-h-screen w-full overflow-x-clip'>
           <Suspense fallback={<Loader fullScreen={false} />}>
             <Routes location={location}>
               <Route element={<MainLayout />}>

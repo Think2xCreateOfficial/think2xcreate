@@ -45,10 +45,10 @@ export const privacyStyles = {
 
   // Contact card
   contactCard: "bg-gray-50 rounded-xl p-5 mt-3 space-y-2",
-  contactItem: "flex items-center gap-3 text-sm",
+  contactItem: "flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-sm",
   contactLabel: "font-semibold text-gray-700 min-w-[100px]",
-  contactValue: "text-gray-600",
-  contactLink: "text-yellow-600 hover:text-yellow-700 transition-colors",
+  contactValue: "text-gray-600 break-words",
+  contactLink: "text-yellow-600 hover:text-yellow-700 transition-colors break-words",
 
   // TOC Styles
   tocContainer: "bg-gray-50 rounded-xl p-5",
@@ -111,8 +111,8 @@ export const termsStyles = {
   contactCard: "bg-gray-50 rounded-xl p-5 mt-3 space-y-2",
   contactItem: "flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-sm",
   contactLabel: "font-semibold text-gray-700 min-w-[100px]",
-  contactValue: "text-gray-600",
-  contactLink: "text-yellow-600 hover:text-yellow-700 transition-colors",
+  contactValue: "text-gray-600 break-words",
+  contactLink: "text-yellow-600 hover:text-yellow-700 transition-colors break-words",
 
   // TOC Styles
   tocContainer: "bg-white border border-gray-100 rounded-xl p-5 shadow-sm",

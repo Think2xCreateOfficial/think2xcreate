@@ -45,7 +45,7 @@ export const ServiceNavigation = ({ currentServiceId }) => {
             <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 group-hover:bg-yellow-400 group-hover:text-black transition-colors flex-shrink-0">
               <ArrowLeft className="w-4 h-4" />
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
                 Previous Service
               </span>
@@ -76,7 +76,7 @@ export const ServiceNavigation = ({ currentServiceId }) => {
             onClick={() => navigate(nextService.path)}
             className="bg-white hover:bg-gray-50 border border-gray-200/80 rounded-2xl p-4 flex items-center justify-end gap-3 transition-all cursor-pointer text-right group shadow-2xs"
           >
-            <div>
+            <div className="min-w-0">
               <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
                 Next Service
               </span>

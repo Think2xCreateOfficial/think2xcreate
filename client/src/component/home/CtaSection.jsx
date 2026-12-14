@@ -12,11 +12,11 @@ function CtaSection() {
     <section id="contact" className={`${styles.section} relative`}>
       {/* Decorative Illustrations */}
       <div 
-        className="absolute top-0 left-0 w-[320px] h-full opacity-[0.04] pointer-events-none  md:block bg-no-repeat bg-left-bottom bg-contain"
+        className="hidden md:block absolute top-0 left-0 w-[320px] h-full opacity-[0.04] pointer-events-none bg-no-repeat bg-left-bottom bg-contain"
         style={{ backgroundImage: "url('/images/city2.png')" }}
       />
       <div 
-        className="absolute top-0 right-0 w-[320px] h-full opacity-[0.04] pointer-events-none  md:block bg-no-repeat bg-right-bottom bg-contain"
+        className="hidden md:block absolute top-0 right-0 w-[320px] h-full opacity-[0.04] pointer-events-none bg-no-repeat bg-right-bottom bg-contain"
         style={{ backgroundImage: "url('/images/city3.png')" }}
       />
 

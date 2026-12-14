@@ -63,7 +63,7 @@ export const PrimaryServiceStickyNav = ({
 
         {/* ── MOBILE VIEW: Touch-Friendly Scrollable Bar (Scrollbars Hidden) ── */}
         <div className="sm:hidden flex flex-col gap-2">
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden pb-1 pt-0.5 px-1 -mx-2">
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden pb-1 pt-0.5 px-0.5">
             {SERVICES_MASTER.map((service) => {
               const isActive = activeServiceId === service.id;
               const Icon = iconMap[service.id] || LayoutGrid;

@@ -107,7 +107,7 @@ const OurWorkPage = () => {
 
   return (
     <div
-      className="bg-[#FAFAFA] min-h-screen pt-20 sm:pt-24 select-none"
+      className="bg-[#FAFAFA] min-h-screen pt-20 sm:pt-24 select-none overflow-x-clip"
       onMouseEnter={pauseAutoplay}
       onMouseLeave={resumeAutoplay}
     >
@@ -157,7 +157,7 @@ const OurWorkPage = () => {
       {/* ════════════════════════════════════════════════════════════════════
           3. SECTION 3 — SERVICE-SPECIFIC PORTFOLIO SHOWCASES
       ════════════════════════════════════════════════════════════════════ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4 py-2">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div key={activeServiceId} className="slide-crossfade">
           {renderPortfolioSection()}
         </div>

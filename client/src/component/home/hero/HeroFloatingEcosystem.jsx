@@ -26,7 +26,7 @@ function HeroFloatingEcosystem({
   badgesRef,
 }) {
   return (
-    <div className="absolute inset-0 pointer-events-none z-10 w-full h-full overflow-visible">
+    <div className="absolute inset-0 pointer-events-none z-10 w-full h-full overflow-hidden">
       {/* ============================================================ */}
       {/* DESKTOP & LARGE SCREEN ORBIT (lg:block hidden)               */}
       {/* ============================================================ */}
@@ -162,7 +162,7 @@ function HeroFloatingEcosystem({
       {/* ============================================================ */}
       <div className="hidden md:block lg:hidden w-full h-full relative max-w-3xl mx-auto px-4">
         {/* Left Side Tablet Priority Cards */}
-        <div className="absolute top-[8%] left-1 z-20">
+        <div className="absolute top-[8%] left-2 z-20">
           <HeroServiceCard
             icon={Code2}
             iconGradient="from-blue-600 to-indigo-600"
@@ -171,7 +171,7 @@ function HeroFloatingEcosystem({
             className="scale-90 origin-left"
           />
         </div>
-        <div className="absolute bottom-[8%] left-1 z-20">
+        <div className="absolute bottom-[8%] left-2 z-20">
           <HeroServiceCard
             icon={Megaphone}
             iconGradient="from-sky-500 to-blue-600"
@@ -182,7 +182,7 @@ function HeroFloatingEcosystem({
         </div>
 
         {/* Right Side Tablet Priority Cards */}
-        <div className="absolute top-[8%] right-1 z-20">
+        <div className="absolute top-[8%] right-2 z-20">
           <HeroServiceCard
             icon={GoogleAdsIcon}
             iconGradient="from-slate-50 to-white border border-slate-200"
@@ -191,7 +191,7 @@ function HeroFloatingEcosystem({
             className="scale-90 origin-right"
           />
         </div>
-        <div className="absolute bottom-[8%] right-1 z-20">
+        <div className="absolute bottom-[8%] right-2 z-20">
           <HeroServiceCard
             icon={Video}
             iconGradient="from-rose-500 to-pink-600"

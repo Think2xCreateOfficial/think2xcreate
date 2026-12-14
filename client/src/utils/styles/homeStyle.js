@@ -87,22 +87,22 @@ export const heroStyles = {
 
 // business audit section styles
 export const businessAuditStyles = {
-  section: "min-h-screen bg-[#FDFBF4] flex flex-col items-center justify-center pt-8 pb-10 px-4 relative",
+  section: "bg-[#FDFBF4] flex flex-col items-center justify-center py-10 sm:py-14 lg:min-h-[85vh] px-4 sm:px-6 relative overflow-hidden",
 
-  blobTop: "absolute top-24 left-1/4 w-72 h-72 bg-yellow-200/40 rounded-full blur-3xl pointer-events-none",
-  blobBottom: "absolute bottom-20 right-1/4 w-56 h-56 bg-yellow-100/60 rounded-full blur-2xl pointer-events-none",
+  blobTop: "absolute top-20 left-0 sm:left-1/4 w-56 sm:w-72 h-56 sm:h-72 bg-yellow-200/40 rounded-full blur-3xl pointer-events-none",
+  blobBottom: "absolute bottom-16 right-0 sm:right-1/4 w-44 sm:w-56 h-44 sm:h-56 bg-yellow-100/60 rounded-full blur-2xl pointer-events-none",
 
   container: "relative w-full max-w-2xl mx-auto",
 
   // Header styles
   header: "text-center mb-8",
   badge: "inline-block bg-yellow-100 text-yellow-700 text-xs font-semibold px-3 py-1 rounded-full mb-4 tracking-wide uppercase",
-  headline: "text-4xl sm:text-5xl font-black text-gray-900 leading-tight mb-3",
+  headline: "text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 leading-tight mb-3",
   highlight: "text-yellow-500 relative",
   underline: "absolute -bottom-1 left-0 w-full",
-  subtext: "text-gray-500 text-base font-medium",
+  subtext: "text-gray-500 text-sm sm:text-base font-medium",
 
-  card: "bg-white rounded-3xl shadow-xl shadow-gray-100 border border-gray-100 p-6 sm:p-8 overflow-hidden",
+  card: "bg-white rounded-3xl shadow-xl shadow-gray-100 border border-gray-100 p-4 sm:p-8 overflow-hidden",
 
   questionsContainer: "space-y-3",
 
@@ -136,7 +136,7 @@ export const businessAuditStyles = {
 
   // Progress styles
   progressContainer: "mt-6 pt-5 border-t border-gray-100",
-  progressHeader: "flex items-center justify-between mb-2",
+  progressHeader: "flex flex-wrap items-center justify-between gap-2 mb-2",
   scoreLabel: "text-sm font-semibold text-gray-700",
   scoreValue: "text-gray-900",
   scoreStatus: "text-sm font-bold",
@@ -154,17 +154,17 @@ export const businessAuditStyles = {
 
 // service section styles
 export const serviceStyles = {
-  section: "py-8 px-2 bg-gray-50",
+  section: "py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-gray-50",
   container: "max-w-7xl mx-auto",
 
   // Header styles
-  header: "text-center mb-6",
+  header: "text-center mb-6 sm:mb-8",
   badge: "inline-block bg-yellow-100 text-yellow-700 text-xs font-semibold px-3 py-1 rounded-full mb-4 tracking-wide uppercase",
   title: "text-3xl sm:text-4xl font-black text-gray-900 mb-3",
-  description: "text-gray-500 text-base max-w-xl mx-auto",
+  description: "text-gray-500 text-sm sm:text-base max-w-xl mx-auto",
 
   // Grid styles
-  grid: "grid grid-cols-2 lg:grid-cols-4 gap-2 md:gap-6",
+  grid: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6",
 
   // Card styles
   card: "group bg-white rounded-2xl border border-gray-100 p-6 hover:border-yellow-300 hover:shadow-xl hover:shadow-yellow-50 hover:-translate-y-1 transition-all duration-300 cursor-default flex flex-col gap-4",
@@ -407,7 +407,7 @@ export const testimonialStyles = {
 
   // Senior-level equal-height review card
   card: (featured) => `
-    w-full h-full min-h-[235px] flex flex-col justify-between rounded-2xl sm:rounded-3xl p-6 sm:p-7
+    w-full h-full min-h-[210px] sm:min-h-[235px] flex flex-col justify-between rounded-2xl sm:rounded-3xl p-5 sm:p-7
     relative overflow-hidden transition-all duration-200
     bg-white border border-gray-200/80 shadow-xs hover:shadow-md hover:border-yellow-400/70
     ${featured ? 'border-yellow-300 bg-gradient-to-br from-yellow-50/50 via-white to-white shadow-sm' : ''}
@@ -415,7 +415,7 @@ export const testimonialStyles = {
 
   quoteText: "text-gray-700 text-sm sm:text-[15px] leading-relaxed font-normal break-words",
   authorContainer: "flex items-center gap-3 pt-4 mt-5 border-t border-gray-100",
-  authorName: "text-sm font-black text-gray-900 leading-snug",
+  authorName: "text-sm font-black text-gray-900 leading-snug min-w-0 break-words",
 };
 
 // Faq section styles
@@ -452,7 +452,7 @@ export const faqStyles = {
 
 // Lead form section styles
 export const leadformStyles = {
-  section: "py-8 px-4 bg-gray-50",
+  section: "py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-gray-50 overflow-hidden",
   container: "max-w-2xl mx-auto",
 
   // Header styles
@@ -504,11 +504,11 @@ export const leadformStyles = {
 
 // Cta section styles
 export const ctaStyles = {
-  section: "py-4 md:py-6 px-4 bg-yellow-400 overflow-hidden",
-  container: "max-w-[1400px] mx-auto w-full flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12",
+  section: "py-8 sm:py-10 px-4 sm:px-6 lg:px-8 bg-yellow-400 overflow-hidden",
+  container: "max-w-[1400px] mx-auto w-full flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-12",
 
   // Card styles (wraps everything in a row now)
-  card: "w-full flex flex-col lg:flex-row items-center lg:items-center justify-between gap-4 lg:gap-6 z-10 px-4 sm:px-12",
+  card: "w-full flex flex-col lg:flex-row items-center lg:items-center justify-between gap-5 lg:gap-6 z-10 lg:px-4",
 
   // Text content wrapper
   textContent: "flex flex-col text-center lg:text-left items-center lg:items-start",
@@ -524,7 +524,7 @@ export const ctaStyles = {
   description: "text-gray-800 text-sm sm:text-base font-medium max-w-xl opacity-90",
 
   // Button container
-  buttonContainer: "flex flex-col sm:flex-row gap-4 shrink-0",
+  buttonContainer: "flex flex-col sm:flex-row gap-3 sm:gap-4 shrink-0 w-full sm:w-auto",
 
   // Button styles
   button: (color) => `

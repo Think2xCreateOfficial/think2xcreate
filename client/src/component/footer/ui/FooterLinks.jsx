@@ -64,14 +64,14 @@ function FooterLinks({ heading, links, styles }) {
               <Link
                 to={link.href}
                 onClick={(e) => handleNavigation(e, link.href)}
-                className={`${styles.linkItem} flex items-center gap-2.5 ${
+                className={`${styles.linkItem} flex items-center gap-2.5 min-w-0 ${
                   isActiveLink(link.href) ? styles.linkActive : ""
                 }`}
               >
                 {IconComp && (
                   <IconComp className="w-4 h-4 text-yellow-400 flex-shrink-0" />
                 )}
-                <span>{link.name}</span>
+                <span className="min-w-0 break-words">{link.name}</span>
               </Link>
             </li>
           );

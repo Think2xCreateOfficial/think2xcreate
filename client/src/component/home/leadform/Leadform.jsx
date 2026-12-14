@@ -10,7 +10,7 @@ function Leadform() {
 
   return (
     <section id="contact" className={styles.section}>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <div className="max-w-4xl mx-auto">
         <LeadformHeader content={content.header} styles={styles} />
         <ContactForm className="shadow-lg border-gray-200" />
       </div>

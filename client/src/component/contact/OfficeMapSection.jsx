@@ -8,7 +8,7 @@ import { businessInfo } from '../../utils/constant/contactData';
  */
 export const OfficeMapSection = () => {
   return (
-    <section className="py-6 bg-white border-t border-gray-100" id="office-location">
+    <section className="py-6 bg-white border-t border-gray-100 overflow-hidden" id="office-location">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -54,9 +54,9 @@ export const OfficeMapSection = () => {
 
         {/* Address Footer Bar */}
         <div className="mt-4 bg-gray-50 border border-gray-200/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2.5 text-gray-800 font-extrabold">
+          <div className="flex items-center gap-2.5 text-gray-800 font-extrabold min-w-0">
             <MapPin className="w-4 h-4 text-yellow-600 flex-shrink-0" />
-            <span>{businessInfo.address}</span>
+            <span className="break-words">{businessInfo.address}</span>
           </div>
           <span className="text-gray-500 font-semibold">
             Serving clients across Tirunelveli, Chennai, Coimbatore & all Tamil Nadu.

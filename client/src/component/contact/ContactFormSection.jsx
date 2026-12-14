@@ -9,7 +9,7 @@ import ContactForm from '../common/ContactForm';
  */
 export const ContactFormSection = () => {
   return (
-    <section className="pt-20 pb-10 bg-[#FAFAFA] border-t border-gray-100" id="contact-form">
+    <section className="pt-20 pb-10 bg-[#FAFAFA] border-t border-gray-100 overflow-hidden" id="contact-form">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Title */}
@@ -29,10 +29,10 @@ export const ContactFormSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Office Information Cards */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-6 min-w-0">
             
             {/* Primary Office Contact Card */}
-            <div className="bg-white border border-gray-200/80 rounded-3xl p-6 sm:p-8 shadow-xs">
+            <div className="bg-white border border-gray-200/80 rounded-3xl p-5 sm:p-8 shadow-xs">
               <h2 className="text-lg font-black text-gray-900 mb-6 uppercase tracking-tight">
                 Think2xCreate Office
               </h2>
@@ -116,7 +116,7 @@ export const ContactFormSection = () => {
           </div>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <ContactForm />
           </div>
 

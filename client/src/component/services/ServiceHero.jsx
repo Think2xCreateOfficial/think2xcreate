@@ -24,7 +24,7 @@ export const ServiceHero = ({ data }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* ── Breadcrumb ───────────────────────────────────────────────── */}
-        <nav className="flex items-center gap-2 text-xs font-semibold text-gray-500 mb-6">
+        <nav className="flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 mb-6">
           <Link to="/" className="hover:text-gray-900 transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
           <Link to="/services/website-development" className="hover:text-gray-900 transition-colors">Services</Link>
@@ -62,10 +62,10 @@ export const ServiceHero = ({ data }) => {
           </div>
 
           {/* ── CTA Buttons ───────────────────────────────────────────── */}
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <button
               onClick={() => navigate('/contact')}
-              className="bg-yellow-400 hover:bg-bg-yellow-500 text-black px-7 py-3.5 rounded-xl font-extrabold text-sm flex items-center gap-2 transition-all cursor-pointer shadow-md hover:shadow-lg active:scale-95"
+              className="w-full sm:w-auto justify-center bg-yellow-400 hover:bg-yellow-500 text-black px-7 py-3.5 rounded-xl font-extrabold text-sm flex items-center gap-2 transition-all cursor-pointer shadow-md hover:shadow-lg active:scale-95"
             >
               <span>Start Your Project</span>
               <ArrowRight className="w-4 h-4" />
@@ -73,7 +73,7 @@ export const ServiceHero = ({ data }) => {
 
             <button
               onClick={() => navigate('/our-work')}
-              className="bg-white hover:bg-gray-50 text-gray-800 border border-gray-200 px-7 py-3.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all shadow-xs active:scale-95 cursor-pointer"
+              className="w-full sm:w-auto justify-center bg-white hover:bg-gray-50 text-gray-800 border border-gray-200 px-7 py-3.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all shadow-xs active:scale-95 cursor-pointer"
             >
               <span>View Our Works</span>
               <ExternalLink className="w-4 h-4 text-gray-500" />

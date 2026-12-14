@@ -42,7 +42,7 @@ function HeroBrand({
       {/* Primary Semantic H1: Think2xCreate (GSAP Masked Character Stage) */}
       <h1
         ref={headlineRef}
-        className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] font-black tracking-[-0.035em] leading-[0.98] flex items-baseline justify-center select-none font-display drop-shadow-xs"
+        className="text-[clamp(2.15rem,10vw,3.5rem)] sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] font-black tracking-[-0.035em] leading-[0.98] flex items-baseline justify-center select-none font-display drop-shadow-xs"
         style={{ perspective: '900px' }}
         aria-label="Think2xCreate — Digital Marketing Agency"
       >
@@ -135,7 +135,7 @@ function HeroBrand({
       {/* Strategic Conversion CTAs */}
       <div
         ref={ctaRef}
-        className="mt-3.5 sm:mt-4 flex flex-row items-center justify-center gap-2.5 sm:gap-4 z-20 w-full"
+        className="mt-3.5 sm:mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 z-20 w-full"
       >
         <Link
           to="/contact"

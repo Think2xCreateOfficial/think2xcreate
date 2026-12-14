@@ -1,7 +1,7 @@
 
 export const footerStyles = {
   footer: "bg-gray-900 border-t border-gray-800 text-gray-400",
-  container: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 md:pb-6",
+  container: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 md:pb-6",
   grid: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8",
   
   // Brand column styles
@@ -16,7 +16,7 @@ export const footerStyles = {
   imageWrapper: "flex items-center",
 
   // Link column styles
-  linkColumn: "space-y-4",
+  linkColumn: "space-y-4 min-w-0",
   linkHeading: "text-sm font-bold text-white uppercase tracking-wider mb-3",
   linkList: "flex flex-col gap-3",
   linkItem: "text-sm text-gray-400 hover:text-yellow-400 transition-colors duration-200 font-medium inline-block",
@@ -29,6 +29,6 @@ export const footerStyles = {
   
   // Bottom bar styles
   bottomBar: "flex flex-col md:flex-row items-center justify-between gap-4 mt-6 pt-6 border-t border-gray-800",
-  copyright: "text-sm text-gray-500 font-medium",
+  copyright: "text-sm text-gray-500 font-medium text-center md:text-left",
   credit: "text-sm text-gray-500 font-medium flex items-center gap-1"
 };

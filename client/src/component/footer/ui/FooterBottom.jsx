@@ -10,7 +10,7 @@ function FooterBottom({ content, styles }) {
       <p className={styles.copyright}>{copyrightText}</p>
       
       {content.bottomLinks && (
-        <div className="flex gap-4">
+        <div className="flex flex-wrap justify-center gap-4">
           {content.bottomLinks.map(link => (
             <Link key={link.name} to={link.href} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">
               {link.name}

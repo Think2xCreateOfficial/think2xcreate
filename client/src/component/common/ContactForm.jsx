@@ -133,7 +133,7 @@ export const ContactForm = ({ className = '', title, subtitle }) => {
   };
 
   return (
-    <div className={`bg-white border border-gray-200/80 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xs ${className}`}>
+    <div className={`bg-white border border-gray-200/80 rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xs ${className}`}>
       
       {title && (
         <div className="mb-6 text-center sm:text-left">
@@ -234,7 +234,7 @@ export const ContactForm = ({ className = '', title, subtitle }) => {
 
           {/* Business Type — Radio Buttons Option */}
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
               <label className="block text-xs font-black text-gray-700 uppercase tracking-wider">
                 Business Type <span className="text-yellow-500">*</span>
               </label>
@@ -279,7 +279,7 @@ export const ContactForm = ({ className = '', title, subtitle }) => {
 
           {/* Services — Multi-Select Chips */}
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
               <label className="block text-xs font-black text-gray-700 uppercase tracking-wider">
                 Services Needed <span className="text-yellow-500">*</span>
               </label>

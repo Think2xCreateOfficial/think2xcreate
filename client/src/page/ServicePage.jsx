@@ -79,7 +79,7 @@ export const ServicePage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white text-gray-800 selection:bg-yellow-200 selection:text-gray-900 overflow-x-hidden">
+    <div className="min-h-screen bg-white text-gray-800 selection:bg-yellow-200 selection:text-gray-900 overflow-x-clip">
       <SEO dynamicData={{ service: data, faqs: data.faqs }} />
 
       <AnimatePresence mode="wait">
