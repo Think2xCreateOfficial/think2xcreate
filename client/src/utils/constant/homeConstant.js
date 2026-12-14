@@ -476,7 +476,7 @@ export const testimonials = [
     id: 'review-rudradharun-packers',
     name: 'Rudradharun Packers and movers',
     rating: 5,
-    quote: 'Good aur good time good finishing',
+    quote: 'Good work good time good finishing',
   },
 ];
 
