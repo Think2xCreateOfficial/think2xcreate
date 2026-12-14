@@ -2,34 +2,37 @@ import { testimonialContent } from "../../../utils/constant/homeConstant";
 import { testimonialStyles } from "../../../utils/styles/homeStyle";
 import { useTestimonials } from "../../../hooks/useTestimonials";
 import TestimonialHeader from "./TestimonialHeader";
-import MarqueeRow from "./MarqueeRow";
+import TestimonialCard from "./TestimonialCard";
 import { MessageSquare } from 'lucide-react';
 
 function Testimonials() {
   const content = testimonialContent;
   const styles = testimonialStyles;
-  const { topRow } = useTestimonials();
+  const { allTestimonials } = useTestimonials();
 
-  const hasTestimonials = topRow && topRow.length > 0;
+  const hasTestimonials = allTestimonials && allTestimonials.length > 0;
 
   return (
-    <section id="results" className={styles.section}>
+    <section id="results" className={styles.section} aria-label="Client Reviews">
       {/* Low-opacity subtle background dot grid pattern */}
       <div className="absolute inset-0 opacity-[0.05] pointer-events-none bg-[radial-gradient(#000000_1.5px,transparent_1.5px)] [background-size:24px_24px]" />
 
       <div className={styles.container}>
         <TestimonialHeader content={content} styles={styles} />
-        
+
         {hasTestimonials ? (
-          <div className={styles.marqueeContainer}>
-            <MarqueeRow 
-              testimonials={topRow} 
-              direction="normal" 
-              styles={styles} 
-            />
+          <div className={styles.grid}>
+            {allTestimonials.map((testimonial) => (
+              <TestimonialCard
+                key={testimonial.id}
+                name={testimonial.name}
+                rating={testimonial.rating}
+                quote={testimonial.quote}
+                styles={styles}
+              />
+            ))}
           </div>
         ) : (
-          /* Graceful Empty State — No fabricated reviews */
           <div className="text-center py-12 sm:py-16 px-4">
             <div className="w-14 h-14 rounded-full bg-yellow-100 flex items-center justify-center mx-auto mb-5">
               <MessageSquare className="w-6 h-6 text-yellow-600" />

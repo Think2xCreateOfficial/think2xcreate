@@ -449,9 +449,36 @@ export const testimonialContent = {
   }
 };
 
-// No verified client testimonials available at this time.
-// Genuine testimonials will be added as they become available from real clients.
-export const testimonials = [];
+// Approved client reviews (Sai Sathish omitted as review text was not supplied)
+export const testimonials = [
+  {
+    id: 'review-aksha-interior',
+    name: 'Aksha Interior',
+    rating: 5,
+    quote:
+      'We had a really good experience working with Think2xCreate for our digital marketing and website needs. Their team understood our business requirements, guided us with improving our online presence, and helped us at every step. They were always friendly, easy to reach, and supportive whenever we had questions. Really happy with their website development and digital marketing support. Thank you, Think2xCreate team!',
+  },
+  {
+    id: 'review-prince-holidays',
+    name: 'PRINCE HOLIDAYS Tours&Travels',
+    rating: 5,
+    quote:
+      'Instagram-la Think2xCreate oda post paathen. Comment pannura followers-la orutharukku free-ah website create panni kudukka porom nu sollirundhanga. Naanum comment pannirundhen. Aana enga Prince Holidays select aagum nu naan expect pannave illa.\n\nThink2xCreate team enna contact panni, en business requirements ellam kettu, enga business-ku suitable-ah oru nalla professional website create panni kuduthanga. Ippo enga business-kum online-la nalla oru identity kedachirukku.\n\nIndha opportunity kuduthu support pannina Think2xCreate team-ku romba thanks!',
+  },
+  {
+    id: 'review-prasanth-cvl',
+    name: 'prasanth cvl',
+    rating: 5,
+    quote:
+      'I got my own small business from a social media to a my own site with very affordable price.the team is proactively get the feedback from me at every stage of the site.overall excellent service',
+  },
+  {
+    id: 'review-rudradharun-packers',
+    name: 'Rudradharun Packers and movers',
+    rating: 5,
+    quote: 'Good aur good time good finishing',
+  },
+];
 
 // Faq section content
 export const faqContent = {

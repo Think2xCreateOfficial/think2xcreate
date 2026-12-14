@@ -69,7 +69,9 @@ export const RecentWorks = () => {
           </div>
         );
 
-      case 'meta-ads-management':
+      case 'meta-ads-management': {
+        const adsReport = PROJECTS_MASTER.find((p) => p.serviceId === 'meta-ads-management') || {};
+        const adsSummary = adsReport.summaryMetrics || {};
         return (
           <div
             onClick={() => navigate('/our-work')}
@@ -81,36 +83,36 @@ export const RecentWorks = () => {
                   <FileSpreadsheet className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-black text-gray-900 leading-tight">Meta Ads Performance Report</h4>
+                  <h4 className="text-sm font-black text-gray-900 leading-tight">
+                    {adsReport.title || 'Meta Ads Campaign Performance'}
+                  </h4>
+                  <span className="text-[11px] font-semibold text-gray-500">
+                    {adsReport.reportingPeriod || '22–23 November 2026'}
+                  </span>
                 </div>
               </div>
-              <p className="text-xs text-gray-600 font-medium">Data-driven campaign metrics tracking conversions, CPC, CTR and ROAS.</p>
+              <p className="text-xs text-gray-600 font-medium">
+                Campaign-level Meta Ads messaging results ({adsReport.filterApplied || 'Had delivery'}).
+              </p>
             </div>
 
-            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="bg-white p-4 rounded-xl border border-gray-200/80 text-center">
-                <span className="text-[10px] font-bold text-gray-400 uppercase">Total Reach</span>
-                <div className="text-lg font-black text-gray-900">453,792</div>
-                <span className="text-[10px] font-bold text-emerald-600">+28.4%</span>
+                <span className="text-[10px] font-bold text-gray-500 uppercase">Messaging Conversations Started</span>
+                <div className="text-lg font-black text-emerald-700 mt-1">{adsSummary.conversationsStarted ?? 96}</div>
               </div>
               <div className="bg-white p-4 rounded-xl border border-gray-200/80 text-center">
-                <span className="text-[10px] font-bold text-gray-400 uppercase">Conversions</span>
-                <div className="text-lg font-black text-emerald-700">712</div>
-                <span className="text-[10px] font-bold text-emerald-600">+14.2%</span>
+                <span className="text-[10px] font-bold text-gray-500 uppercase">Total Ad Spend</span>
+                <div className="text-lg font-black text-gray-900 mt-1">{adsSummary.totalSpent || '₹578.86'}</div>
               </div>
               <div className="bg-white p-4 rounded-xl border border-gray-200/80 text-center">
-                <span className="text-[10px] font-bold text-gray-400 uppercase">Amount Spent</span>
-                <div className="text-lg font-black text-gray-900">₹67,350</div>
-                <span className="text-[10px] font-bold text-emerald-600">-2.4%</span>
-              </div>
-              <div className="bg-white p-4 rounded-xl border border-gray-200/80 text-center">
-                <span className="text-[10px] font-bold text-gray-400 uppercase">ROAS</span>
-                <div className="text-lg font-black text-yellow-600">3.58x</div>
-                <span className="text-[10px] font-bold text-emerald-600">+18.7%</span>
+                <span className="text-[10px] font-bold text-gray-500 uppercase">Avg. Cost / Conversation</span>
+                <div className="text-lg font-black text-yellow-600 mt-1">{adsSummary.avgCostPerConversation || '₹6.03'}</div>
               </div>
             </div>
           </div>
         );
+      }
 
       case 'reels-video-editing':
         return (

@@ -1,0 +1,34 @@
+# Dependencies & build output
+node_modules/
+client/node_modules/
+server/node_modules/
+client/dist/
+client/dist-ssr/
+dist/
+build/
+.vite/
+.vercel/
+coverage/
+.nyc_output/
+
+# Environment & credentials
+.env
+.env.local
+.env.*.local
+!.env.example
+server/src/config/*.json
+
+# Logs & OS/Editor metadata
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local-only analytics / SEO exports & audit archives (excluded from Git & production)
+reports/
+*.zip

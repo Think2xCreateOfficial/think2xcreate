@@ -55,6 +55,72 @@ export const SERVICES_MASTER = [
 
 export const CLIENTS_MASTER = [
   {
+    id: 'creative-interiors-woodcraft',
+    slug: 'creative-interiors-woodcraft',
+    brandName: 'Creative Interiors & Woodcraft',
+    logo: 'CI',
+    logoSubLabel: 'Interiors & Woodcraft',
+    category: 'Interior Design & Woodcraft',
+    categoryPill: 'RESIDENTIAL INTERIORS',
+    industry: 'Interior Design & Custom Woodwork',
+    location: 'Chennai, Tamil Nadu',
+    website: 'https://creativeinteriorsandwoodcraft.think2xcreate.com/',
+    backgroundImage: '/projects/creativeinteriors_desktopview.webp',
+    mobileImage: '/projects/creativeinteriors_mobileview.webp',
+    tagline: 'Interiors made for everyday life.',
+    description: 'A residential interior design and custom woodcraft website built to present kitchens, wardrobes, and complete home interiors for families across Chennai and Tamil Nadu.',
+    shortDescription: 'We design kitchens, wardrobes, and complete residential interiors for families across Chennai and Tamil Nadu.',
+    primaryService: 'Website Development',
+    services: ['Website Development'],
+    categories: ['Website Design', 'Interiors'],
+    status: 'completed',
+    isRecent: true,
+    displayOrder: 1,
+    snapshot: [
+      { label: 'Industry', value: 'Interior Design & Woodcraft', icon: 'Building2' },
+      { label: 'Location', value: 'Chennai, Tamil Nadu', icon: 'Clock' },
+      { label: 'Platform', value: 'Website Development', icon: 'Monitor' },
+      { label: 'Project Type', value: 'Business Website', icon: 'Briefcase' }
+    ],
+    colors: {
+      primary: '#1E293B',
+      secondary: '#F59E0B'
+    }
+  },
+  {
+    id: 'happy-walls',
+    slug: 'happy-walls',
+    brandName: 'Happy Walls',
+    logo: 'HW',
+    logoSubLabel: 'Wall Art & Posters',
+    category: 'Wall Art & Posters',
+    categoryPill: 'WALL ART & POSTERS',
+    industry: 'Wall Art & Custom Posters',
+    location: 'Chennai, Tamil Nadu',
+    website: 'https://www.happywalls.co.in/',
+    backgroundImage: '/projects/happywalls_desktopview.webp',
+    mobileImage: '/projects/happywalls_mobileview.webp',
+    tagline: 'Your Walls. Your Personality. Your Story.',
+    description: 'A wall art and custom poster website showcasing best-selling wall poster sets, room inspiration, and personalized collections.',
+    shortDescription: 'Find posters that feel like you. Give your walls a personality of their own.',
+    primaryService: 'Website Development',
+    services: ['Website Development'],
+    categories: ['Website Design', 'Wall Art'],
+    status: 'completed',
+    isRecent: true,
+    displayOrder: 2,
+    snapshot: [
+      { label: 'Industry', value: 'Wall Art & Posters', icon: 'Building2' },
+      { label: 'Location', value: 'Chennai, Tamil Nadu', icon: 'Clock' },
+      { label: 'Platform', value: 'Website Development', icon: 'Monitor' },
+      { label: 'Project Type', value: 'Showcase Storefront', icon: 'Briefcase' }
+    ],
+    colors: {
+      primary: '#EAB308',
+      secondary: '#111827'
+    }
+  },
+  {
     id: 'aksha-interior',
     slug: 'aksha-interior',
     brandName: 'Aksha Interior',
@@ -65,8 +131,8 @@ export const CLIENTS_MASTER = [
     industry: 'Interior Design',
     location: 'Tirunelveli, Tamil Nadu',
     website: 'https://www.akshainteriors.in/',
-    backgroundImage: '/projects/akshainterior_desktopview.png',
-    mobileImage: '/projects/akshainterior_mobileview.png',
+    backgroundImage: '/projects/akshainterior_desktopview.webp',
+    mobileImage: '/projects/akshainterior_mobileview.webp',
     tagline: 'Modern Interior Solutions & Home Improvements',
     description: 'A modern, responsive business website built to showcase Aksha Interior\'s home interior solutions, modular kitchens, UPVC windows/doors, and related services across Tirunelveli and nearby cities.',
     shortDescription: 'Modern Interior Solutions & Home Improvements tailored for Tirunelveli homeowners.',
@@ -74,7 +140,7 @@ export const CLIENTS_MASTER = [
     services: ['Website Development', 'Social Media Management', 'Photo & Video Editing', 'Meta & Google Ads'],
     categories: ['Website Design', 'Business'],
     status: 'completed',
-    displayOrder: 1,
+    displayOrder: 3,
     socialProfiles: {
       instagram: {
         handle: '@akshainterior',
@@ -115,15 +181,15 @@ export const CLIENTS_MASTER = [
     id: 'yes-yes-asian-link',
     slug: 'yes-yes-asian-link',
     brandName: 'YES YES ASIAN LINK',
-    logo: '/brandlogo/yesyesasianlink.png',
+    logo: '/brandlogo/yesyesasianlink.webp',
     logoSubLabel: 'China Sourcing',
     category: 'China Sourcing & B2B',
     categoryPill: 'B2B SOURCING PLATFORM',
     industry: 'China Import B2B Sourcing',
     location: 'Tiruppur, Tamil Nadu',
     website: 'https://www.yesyesasianlink.com/',
-    backgroundImage: '/projects/yesyesasianlink_desktopview.png',
-    mobileImage: '/projects/yesyesasianlink_mobileview.png',
+    backgroundImage: '/projects/yesyesasianlink_desktopview.webp',
+    mobileImage: '/projects/yesyesasianlink_mobileview.webp',
     tagline: 'China Sourcing & Business Partner',
     description: 'A professional B2B website designed to showcase China sourcing, supplier verification, product sourcing, import consulting, and logistics support services.',
     shortDescription: 'China Sourcing & Business Partner connecting Indian businesses to verified factories.',
@@ -178,8 +244,8 @@ export const CLIENTS_MASTER = [
     industry: 'Packers & Movers',
     location: 'Coimbatore, Tamil Nadu',
     website: 'https://www.rudradharunpackers.com/',
-    backgroundImage: '/projects/rudradharunpackersandmovers_desktopview.png',
-    mobileImage: '/projects/rudradharunpackersandmovers_mobileview.png',
+    backgroundImage: '/projects/rudradharunpackersandmovers_desktopview.webp',
+    mobileImage: '/projects/rudradharunpackersandmovers_mobileview.webp',
     tagline: 'Fast & Reliable Relocation at Your Doorstep',
     description: 'A high-conversion relocation website built for household shifting, office moving, vehicle transport, and warehousing.',
     shortDescription: 'Fast & Reliable Relocation at Your Doorstep.',
@@ -188,7 +254,7 @@ export const CLIENTS_MASTER = [
     categories: ['Website Design', 'Business'],
     status: 'completed',
     displayOrder: 3,
-    
+
     snapshot: [
       { label: 'Industry', value: 'Packers & Movers', icon: 'Truck' },
       { label: 'Location', value: 'Coimbatore, Tamil Nadu', icon: 'Clock' },
@@ -216,15 +282,15 @@ export const CLIENTS_MASTER = [
     id: 'kings-platter',
     slug: 'kings-platter',
     brandName: "King's Platter",
-    logo: '/brandlogo/kingsplatter.png',
+    logo: '/brandlogo/kingsplatter.webp',
     logoSubLabel: 'Restaurant',
     category: 'Restaurant & Dining',
     categoryPill: 'RESTAURANT & FOOD SERVICE',
     industry: 'Restaurant & Hospitality',
     location: 'Tirunelveli, Tamil Nadu',
-    website: 'https://kingsplatter.in/',
-    backgroundImage: '/projects/kingsplatter_desktopview.png',
-    mobileImage: '/projects/kingsplatter_mobileview.png',
+    website: 'https://kingsplatterdigitalmenu.think2xcreate.com/',
+    backgroundImage: '/projects/kingsplatter_desktopview.webp',
+    mobileImage: '/projects/kingsplatter_mobileview.webp',
     tagline: 'Delicious Moments, Memorable Dining Experience',
     description: 'A vibrant restaurant website showcasing delicious menu specials, customer reviews, dynamic food presentation, and direct table reservation inquiries in Tirunelveli.',
     shortDescription: 'Delicious Moments, Memorable Dining Experience in Tirunelveli.',
@@ -277,15 +343,15 @@ export const CLIENTS_MASTER = [
     id: 'rvp-anna-construction-transport',
     slug: 'rvp-anna-construction-transport',
     brandName: 'RVP Anna Construction & Transport',
-    logo: '/brandlogo/rvpannaconstructionandtransport.png',
+    logo: '/brandlogo/rvpannaconstructionandtransport.webp',
     logoSubLabel: 'Construction & Transport',
     category: 'Construction & Logistics',
     categoryPill: 'CIVIL & TRANSPORT SOLUTIONS',
     industry: 'Construction & Heavy Transport',
     location: 'Tirunelveli, Tamil Nadu',
-    website: 'https://rvpannaconstruction.com/',
-    backgroundImage: '/projects/rvpannaconstructionandtransport_desktopview.png',
-    mobileImage: '/projects/rvpannaconstructionandtransport_mobileview.png',
+    website: 'https://www.rvpannaconstructionandtransport.com/',
+    backgroundImage: '/projects/rvpannaconstructionandtransport_desktopview.webp',
+    mobileImage: '/projects/rvpannaconstructionandtransport_mobileview.webp',
     tagline: 'Building Foundations, Driving Progress',
     description: 'A robust corporate portal highlighting heavy infrastructure construction, fleet logistics, civil contracting projects, and heavy transport equipment.',
     shortDescription: 'Building Foundations, Driving Progress with Quality Civil Engineering & Fleet Logistics.',
@@ -320,7 +386,45 @@ export const CLIENTS_MASTER = [
 ];
 
 export const PROJECTS_MASTER = [
-  // ── 1. WEBSITE PROJECTS (Reference Image 01) ──────────────────────────────
+  // ── 1. WEBSITE PROJECTS (Recent Completed Work First) ───────────────────
+  {
+    id: 'web-creative-interiors',
+    clientId: 'creative-interiors-woodcraft',
+    serviceId: 'website-development',
+    title: 'Creative Interiors & Woodcraft',
+    category: 'Business Websites',
+    categoryPill: 'RESIDENTIAL INTERIORS',
+    headline: 'Interiors made for everyday life.',
+    description: 'We design kitchens, wardrobes, and complete residential interiors for families across Chennai and Tamil Nadu.',
+    deliverables: ['Responsive Website Layout', 'Portfolio Showcase', 'Consultation CTA Flow', 'Mobile-First Design'],
+    techStack: ['React', 'Tailwind CSS', 'Vite'],
+    isRecent: true,
+    externalUrl: 'https://creativeinteriorsandwoodcraft.think2xcreate.com/',
+    media: {
+      type: 'website',
+      desktopImage: '/projects/creativeinteriors_desktopview.webp',
+      mobileImage: '/projects/creativeinteriors_mobileview.webp'
+    }
+  },
+  {
+    id: 'web-happy-walls',
+    clientId: 'happy-walls',
+    serviceId: 'website-development',
+    title: 'Happy Walls',
+    category: 'Business Websites',
+    categoryPill: 'WALL ART & POSTERS',
+    headline: 'Your Walls. Your Personality. Your Story.',
+    description: 'Find posters that feel like you. Give your walls a personality of their own.',
+    deliverables: ['Collection Showcase', 'Room Inspiration Gallery', 'Responsive Storefront UI', 'WhatsApp & Contact Integration'],
+    techStack: ['React', 'Tailwind CSS', 'Vite'],
+    isRecent: true,
+    externalUrl: 'https://www.happywalls.co.in/',
+    media: {
+      type: 'website',
+      desktopImage: '/projects/happywalls_desktopview.webp',
+      mobileImage: '/projects/happywalls_mobileview.webp'
+    }
+  },
   {
     id: 'web-aksha',
     clientId: 'aksha-interior',
@@ -335,8 +439,8 @@ export const PROJECTS_MASTER = [
     externalUrl: 'https://www.akshainteriors.in/',
     media: {
       type: 'website',
-      desktopImage: '/projects/akshainterior_desktopview.png',
-      mobileImage: '/projects/akshainterior_mobileview.png'
+      desktopImage: '/projects/akshainterior_desktopview.webp',
+      mobileImage: '/projects/akshainterior_mobileview.webp'
     }
   },
   {
@@ -350,11 +454,11 @@ export const PROJECTS_MASTER = [
     description: 'A vibrant culinary portal showcasing food delicacies, dining ambiance, special platters, and online booking inquiries.',
     deliverables: ['Interactive Menu Showcase', 'Table Reservation Booking', 'Mobile-First Responsive Layout', 'Local Google Maps SEO'],
     techStack: ['React', 'Tailwind CSS', 'Vite', 'Modern UI'],
-    externalUrl: 'https://kingsplatter.in/',
+    externalUrl: 'https://kingsplatterdigitalmenu.think2xcreate.com/',
     media: {
       type: 'website',
-      desktopImage: '/projects/kingsplatter_desktopview.png',
-      mobileImage: '/projects/kingsplatter_mobileview.png'
+      desktopImage: '/projects/kingsplatter_desktopview.webp',
+      mobileImage: '/projects/kingsplatter_mobileview.webp'
     }
   },
   {
@@ -371,8 +475,8 @@ export const PROJECTS_MASTER = [
     externalUrl: 'https://www.yesyesasianlink.com/',
     media: {
       type: 'website',
-      desktopImage: '/projects/yesyesasianlink_desktopview.png',
-      mobileImage: '/projects/yesyesasianlink_mobileview.png'
+      desktopImage: '/projects/yesyesasianlink_desktopview.webp',
+      mobileImage: '/projects/yesyesasianlink_mobileview.webp'
     }
   },
   {
@@ -386,11 +490,11 @@ export const PROJECTS_MASTER = [
     description: 'An industrial corporate website highlighting civil construction capabilities, fleet machinery transport services, and project request management.',
     deliverables: ['Industrial Machinery Showcase', 'Service Quote Inquiry Form', 'High-Impact Mobile UI', 'Fast Page Load Engine'],
     techStack: ['React', 'Tailwind CSS', 'Vite', 'Node.js'],
-    externalUrl: 'https://rvpannaconstruction.com/',
+    externalUrl: 'https://www.rvpannaconstructionandtransport.com/',
     media: {
       type: 'website',
-      desktopImage: '/projects/rvpannaconstructionandtransport_desktopview.png',
-      mobileImage: '/projects/rvpannaconstructionandtransport_mobileview.png'
+      desktopImage: '/projects/rvpannaconstructionandtransport_desktopview.webp',
+      mobileImage: '/projects/rvpannaconstructionandtransport_mobileview.webp'
     }
   },
   {
@@ -407,8 +511,8 @@ export const PROJECTS_MASTER = [
     externalUrl: 'https://www.rudradharunpackers.com/',
     media: {
       type: 'website',
-      desktopImage: '/projects/rudradharunpackersandmovers_desktopview.png',
-      mobileImage: '/projects/rudradharunpackersandmovers_mobileview.png'
+      desktopImage: '/projects/rudradharunpackersandmovers_desktopview.webp',
+      mobileImage: '/projects/rudradharunpackersandmovers_mobileview.webp'
     }
   },
 
@@ -423,10 +527,10 @@ export const PROJECTS_MASTER = [
     headline: 'Good Food, Good Vibes',
     description: 'Eye-catching social media poster design created for King\'s Platter, featuring vibrant food visuals, special deals, and direct order callout.',
     deliverables: ['High-Res Graphic Composition', 'Color Grading & Lighting Retouch', 'Social Media Banner Format'],
-    bannerImage: '/projects/Kings_Platter_poster_design.jpeg',
+    bannerImage: '/projects/Kings_Platter_poster_design.webp',
     media: {
       type: 'poster',
-      desktopImage: '/projects/Kings_Platter_poster_design.jpeg'
+      desktopImage: '/projects/Kings_Platter_poster_design.webp'
     }
   },
   {
@@ -439,10 +543,10 @@ export const PROJECTS_MASTER = [
     headline: 'Modern Home Makeover & Luxury Interior',
     description: 'Bespoke social media promotional poster design for Aksha Interior, highlighting elegant interior design concepts and premium aesthetic appeal.',
     deliverables: ['High-Res Graphic Composition', 'Color Grading & Lighting Retouch', 'Social Media Banner Format'],
-    bannerImage: '/projects/akshainterior_poster_design.png',
+    bannerImage: '/projects/akshainterior_poster_design.webp',
     media: {
       type: 'poster',
-      desktopImage: '/projects/akshainterior_poster_design.png'
+      desktopImage: '/projects/akshainterior_poster_design.webp'
     }
   },
   {
@@ -455,46 +559,55 @@ export const PROJECTS_MASTER = [
     headline: 'Crafted Luxury Living Spaces',
     description: 'Promotional visual showcase poster created for Aksha Interior, featuring modern lighting, space planning, and premium finish visuals.',
     deliverables: ['High-Res Graphic Composition', 'Color Grading & Lighting Retouch', 'Social Media Banner Format'],
-    bannerImage: '/projects/akshainterior_poster_design1.png',
+    bannerImage: '/projects/akshainterior_poster_design1.webp',
     media: {
       type: 'poster',
-      desktopImage: '/projects/akshainterior_poster_design1.png'
+      desktopImage: '/projects/akshainterior_poster_design1.webp'
     }
   },
 
-  // ── 3. META ADS PERFORMANCE REPORT (Reference Image 03) ───────────────────
+  // ── 3. META ADS PERFORMANCE REPORT ────────────────────────────────────────
   {
-    id: 'ads-report-may',
-    clientId: 'aksha-interior',
+    id: 'ads-report-nov-2026',
+    clientId: null,
     serviceId: 'meta-ads-management',
-    title: 'Meta Ads Performance Report',
+    title: 'Meta Ads Campaign Performance',
     category: 'Meta Ads Reports',
-    categoryPill: 'META ADS PERFORMANCE REPORTS',
-    headline: 'Data-driven campaigns. Measurable results. Real business growth.',
-    description: 'We plan, launch, monitor and optimize Meta Ads campaigns focused on generating leads, reach, engagement and conversions for growing businesses.',
-    reportTitle: 'Meta Ads Performance Report',
+    categoryPill: 'META ADS CAMPAIGN PERFORMANCE',
+    headline: 'Verified campaign-level Meta Ads messaging results.',
+    description: 'Direct campaign breakdown recorded from Meta Ads Manager for active campaigns with delivery during 22–23 November 2026.',
+    reportTitle: 'Meta Ads Campaign Performance',
+    reportingPeriod: '22–23 November 2026',
+    reportingPeriodFull: '22 November 2026 – 23 November 2026',
+    filterApplied: 'Had delivery',
+    primaryResultMetric: 'Messaging conversations started',
     summaryMetrics: {
-      reach: '70,000+',
-      reachChange: '+24.8%',
-      leads: '200+',
-      leadsChange: '+18.6%',
-      amountSpent: '₹32,500',
-      spentChange: '-8.4%',
-      roas: '3.58x',
-      roasChange: '+21.4%'
+      conversationsStarted: 96,
+      totalSpent: '₹578.86',
+      avgCostPerConversation: '₹6.03',
+      checkoutsInitiated: '—'
     },
     tableRows: [
-      { campaign: 'AKSHA-INTERIORS-LEAD', impressions: '24,850', reach: '18,420', clicks: '1,126', ctr: '4.53%', cpc: '₹8.40', conversions: '86', cpr: '₹109', roas: '3.82x' },
-      { campaign: 'LOCAL-BUSINESS-LEAD', impressions: '15,920', reach: '12,540', clicks: '698', ctr: '4.38%', cpc: '₹7.80', conversions: '52', cpr: '₹105', roas: '3.47x' },
-      { campaign: 'REELS-AWARENESS', impressions: '32,480', reach: '25,760', clicks: '1,284', ctr: '3.95%', cpc: '₹2.40', conversions: '—', cpr: '—', roas: '2.68x' }
+      {
+        campaign: 'every month plan 1',
+        conversationsStarted: 47,
+        costPerConversation: '₹8.25',
+        amountSpent: '₹387.65',
+        checkoutsInitiated: '—'
+      },
+      {
+        campaign: 'Land 1 - Copy',
+        conversationsStarted: 49,
+        costPerConversation: '₹3.90',
+        amountSpent: '₹191.21',
+        checkoutsInitiated: '—'
+      }
     ],
     highlights: [
-      'Impressions, Reach & Frequency',
-      'Clicks, CTR & CPC',
-      'Leads & Cost Per Lead',
-      'Conversions & Campaign Performance',
-      'Budget & Ad Spend Analysis',
-      'ROAS & Optimization Insights'
+      '96 messaging conversations started',
+      '₹578.86 total ad spend',
+      '₹6.03 average cost per messaging conversation',
+      'Reporting period: 22–23 November 2026'
     ],
     externalUrl: '#'
   },

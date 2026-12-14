@@ -67,7 +67,9 @@ export const WebsiteShowcase = ({ className = '', showViewAll = true }) => {
                     <div className="w-full h-full rounded overflow-hidden bg-[#0D0E12]">
                       <img
                         src={desktopImg}
-                        alt={project.title}
+                        alt={`${client.brandName || project.title} desktop view`}
+                        width={640}
+                        height={300}
                         className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
                         loading="lazy"
                         decoding="async"
@@ -79,7 +81,9 @@ export const WebsiteShowcase = ({ className = '', showViewAll = true }) => {
                       <div className="w-full h-full rounded-lg overflow-hidden bg-[#0D0E12]">
                         <img
                           src={mobileImg || desktopImg}
-                          alt={`${project.title} mobile`}
+                          alt={`${client.brandName || project.title} mobile view`}
+                          width={180}
+                          height={380}
                           className="w-full h-full object-cover object-top"
                           loading="lazy"
                           decoding="async"
@@ -105,10 +109,11 @@ export const WebsiteShowcase = ({ className = '', showViewAll = true }) => {
                     href={liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Visit ${client.brandName || project.title} website`}
                     className="w-full bg-white hover:bg-gray-50 text-gray-900 border border-gray-300 py-2.5 px-4 rounded-xl font-extrabold text-xs flex items-center justify-center gap-2 transition-all shadow-xs active:scale-95"
                   >
                     <span>Visit Website</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-gray-500" />
+                    <ExternalLink className="w-3.5 h-3.5 text-gray-500" aria-hidden="true" />
                   </a>
                 </div>
               </div>
