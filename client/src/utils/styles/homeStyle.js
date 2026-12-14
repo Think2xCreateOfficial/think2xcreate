@@ -392,8 +392,8 @@ export const budgetCalculatorStyles = {
 
 // testimonial section styles
 export const testimonialStyles = {
-  section: "py-10 sm:py-14 px-4 bg-[#FAFAFA] border-t border-gray-100 overflow-hidden relative",
-  container: "max-w-6xl mx-auto relative z-10",
+  section: "py-12 sm:py-16 px-4 bg-[#FAFAFA] border-t border-gray-100 overflow-hidden relative",
+  container: "max-w-5xl mx-auto relative z-10",
 
   // Header styles
   header: "text-center mb-8 sm:mb-10",
@@ -402,20 +402,20 @@ export const testimonialStyles = {
   highlight: "text-yellow-500",
   description: "text-sm sm:text-base text-gray-500 font-medium max-w-xl mx-auto leading-relaxed",
 
-  // Responsive non-autoplay review grid (no duplicate cards, natural wrapping)
+  // Equally aligned responsive review grid (no duplicate cards, balanced rows)
   grid: "grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch",
 
-  // Premium Light Theme Card
+  // Senior-level equal-height review card
   card: (featured) => `
-    w-full h-full flex flex-col justify-between gap-4 rounded-3xl p-6 sm:p-7
-    relative overflow-hidden transition-all duration-300
-    bg-white border border-gray-200/80 shadow-xs hover:shadow-lg hover:border-yellow-400/80
+    w-full h-full min-h-[235px] flex flex-col justify-between rounded-2xl sm:rounded-3xl p-6 sm:p-7
+    relative overflow-hidden transition-all duration-200
+    bg-white border border-gray-200/80 shadow-xs hover:shadow-md hover:border-yellow-400/70
     ${featured ? 'border-yellow-300 bg-gradient-to-br from-yellow-50/50 via-white to-white shadow-sm' : ''}
   `,
 
-  quoteText: "text-gray-700 text-sm leading-relaxed flex-1 relative z-10 break-words",
-  authorContainer: "flex items-center justify-between pt-4 border-t border-gray-100 relative z-10",
-  authorName: "text-sm font-black text-gray-900",
+  quoteText: "text-gray-700 text-sm sm:text-[15px] leading-relaxed font-normal break-words",
+  authorContainer: "flex items-center gap-3 pt-4 mt-5 border-t border-gray-100",
+  authorName: "text-sm font-black text-gray-900 leading-snug",
 };
 
 // Faq section styles

@@ -1,12 +1,12 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import BrandLogoFrame from './BrandLogoFrame';
 
 /**
- * Interactive Hero Orbit Showcase Component (Reference 2)
- * Features a central active brand hub, laptop+mobile mockups,
- * surrounding orbit brand nodes equally split on left & right, and anchored navigation.
+ * Interactive Hero Orbit Showcase Component
+ * Renders unique brand nodes around a central active project hub.
+ * Deduplicates incoming projects defensively by id/slug so duplicate entries never appear in orbit.
  */
 export const WorksHeroOrbit = ({
   projects = [],
@@ -18,26 +18,37 @@ export const WorksHeroOrbit = ({
 }) => {
   const prefersReduced = useReducedMotion();
 
-  const activeProject = projects[activeIndex] || projects[0];
-  if (!activeProject) return null;
+  const uniqueProjects = useMemo(() => {
+    const seen = new Set();
+    return projects.filter((project) => {
+      const key = project?.id || project?.slug;
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [projects]);
 
-  // Compute surrounding orbit nodes equally split on left and right
-  const { leftNodes, rightNodes } = (() => {
-    if (projects.length <= 1) return { leftNodes: [], rightNodes: [] };
+  const totalUnique = uniqueProjects.length;
+  const safeActiveIndex = totalUnique > 0 ? ((activeIndex % totalUnique) + totalUnique) % totalUnique : 0;
+  const activeProject = uniqueProjects[safeActiveIndex];
 
-    // Gather inactive projects in order
+  // Compute surrounding unique orbit nodes equally split on left and right
+  const { leftNodes, rightNodes } = useMemo(() => {
+    if (totalUnique <= 1) return { leftNodes: [], rightNodes: [] };
+
     const inactiveProjects = [];
-    for (let i = 1; i < projects.length; i++) {
-      inactiveProjects.push(projects[(activeIndex + i) % projects.length]);
+    for (let i = 1; i < totalUnique; i++) {
+      inactiveProjects.push(uniqueProjects[(safeActiveIndex + i) % totalUnique]);
     }
 
-    // Equally split between left and right columns
     const half = Math.ceil(inactiveProjects.length / 2);
     return {
       leftNodes: inactiveProjects.slice(0, half),
       rightNodes: inactiveProjects.slice(half),
     };
-  })();
+  }, [uniqueProjects, totalUnique, safeActiveIndex]);
+
+  if (!activeProject) return null;
 
   const fadeMotion = prefersReduced
     ? {}
@@ -50,13 +61,14 @@ export const WorksHeroOrbit = ({
 
   const renderOrbitNode = (project, side) => (
     <button
-      key={project.id}
+      key={project.id || project.slug}
+      type="button"
       onClick={() => {
-        const idx = projects.findIndex((p) => p.id === project.id);
+        const idx = projects.findIndex((p) => (p.id || p.slug) === (project.id || project.slug));
         if (idx !== -1) onSelectProject(idx);
       }}
       aria-label={`Select ${project.brandName}`}
-      className={`flex items-center gap-3 group cursor-pointer focus:outline-none transition-transform hover:scale-105 ${
+      className={`flex items-center gap-3 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 rounded-xl transition-transform hover:scale-105 ${
         side === 'left' ? 'flex-row-reverse text-right' : 'flex-row text-left'
       }`}
     >
@@ -78,11 +90,12 @@ export const WorksHeroOrbit = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative flex items-center justify-between">
 
         {/* Outer Left Arrow Button */}
-        {projects.length > 1 && (
+        {totalUnique > 1 && (
           <button
+            type="button"
             onClick={onPrev}
             aria-label="Previous project"
-            className="absolute left-2 sm:left-6 z-30 w-11 h-11 rounded-full border border-gray-200 bg-white/90 backdrop-blur-xs shadow-md flex items-center justify-center text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-all cursor-pointer active:scale-95 focus:outline-none"
+            className="absolute left-2 sm:left-6 z-30 w-11 h-11 rounded-full border border-gray-200 bg-white/90 backdrop-blur-xs shadow-md flex items-center justify-center text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-all cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -136,14 +149,17 @@ export const WorksHeroOrbit = ({
                 </motion.div>
               </AnimatePresence>
 
-              {/* Laptop + Phone Centerpiece Mockup (Reference 2) */}
+              {/* Laptop + Phone Centerpiece Mockup */}
               <div className="relative w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[380px] aspect-[16/7.5] bg-gray-950 rounded-xl p-[1.2%] shadow-xl border border-gray-800">
                 <div className="w-full h-full rounded-md overflow-hidden bg-[#0D0E12] relative flex items-center justify-center">
                   <img
                     src={activeProject.backgroundImage}
-                    alt={`${activeProject.brandName} website`}
+                    alt={`${activeProject.brandName} website showcase`}
                     className="w-full h-full object-cover object-top"
                     loading="eager"
+                    fetchPriority="high"
+                    width={380}
+                    height={178}
                   />
                 </div>
 
@@ -152,9 +168,11 @@ export const WorksHeroOrbit = ({
                   <div className="w-full h-full rounded-lg overflow-hidden bg-[#0D0E12] flex items-center justify-center">
                     <img
                       src={activeProject.mobileImage || activeProject.backgroundImage}
-                      alt={`${activeProject.brandName} phone`}
+                      alt={`${activeProject.brandName} mobile responsive view`}
                       className="w-full h-full object-cover object-top"
                       loading="lazy"
+                      width={106}
+                      height={224}
                     />
                   </div>
                 </div>
@@ -171,11 +189,12 @@ export const WorksHeroOrbit = ({
         </div>
 
         {/* Outer Right Arrow Button */}
-        {projects.length > 1 && (
+        {totalUnique > 1 && (
           <button
+            type="button"
             onClick={onNext}
             aria-label="Next project"
-            className="absolute right-2 sm:right-6 z-30 w-11 h-11 rounded-full border border-gray-200 bg-white/90 backdrop-blur-xs shadow-md flex items-center justify-center text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-all cursor-pointer active:scale-95 focus:outline-none"
+            className="absolute right-2 sm:right-6 z-30 w-11 h-11 rounded-full border border-gray-200 bg-white/90 backdrop-blur-xs shadow-md flex items-center justify-center text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-all cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

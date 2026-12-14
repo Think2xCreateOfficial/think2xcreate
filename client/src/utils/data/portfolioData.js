@@ -91,7 +91,7 @@ export const CLIENTS_MASTER = [
     id: 'happy-walls',
     slug: 'happy-walls',
     brandName: 'Happy Walls',
-    logo: 'HW',
+    logo: '/brandlogo/happywall.webp',
     logoSubLabel: 'Wall Art & Posters',
     category: 'Wall Art & Posters',
     categoryPill: 'WALL ART & POSTERS',
