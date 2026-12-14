@@ -55,39 +55,6 @@ export const SERVICES_MASTER = [
 
 export const CLIENTS_MASTER = [
   {
-    id: 'creative-interiors-woodcraft',
-    slug: 'creative-interiors-woodcraft',
-    brandName: 'Creative Interiors & Woodcraft',
-    logo: 'CI',
-    logoSubLabel: 'Interiors & Woodcraft',
-    category: 'Interior Design & Woodcraft',
-    categoryPill: 'RESIDENTIAL INTERIORS',
-    industry: 'Interior Design & Custom Woodwork',
-    location: 'Chennai, Tamil Nadu',
-    website: 'https://creativeinteriorsandwoodcraft.think2xcreate.com/',
-    backgroundImage: '/projects/creativeinteriors_desktopview.webp',
-    mobileImage: '/projects/creativeinteriors_mobileview.webp',
-    tagline: 'Interiors made for everyday life.',
-    description: 'A residential interior design and custom woodcraft website built to present kitchens, wardrobes, and complete home interiors for families across Chennai and Tamil Nadu.',
-    shortDescription: 'We design kitchens, wardrobes, and complete residential interiors for families across Chennai and Tamil Nadu.',
-    primaryService: 'Website Development',
-    services: ['Website Development'],
-    categories: ['Website Design', 'Interiors'],
-    status: 'completed',
-    isRecent: true,
-    displayOrder: 1,
-    snapshot: [
-      { label: 'Industry', value: 'Interior Design & Woodcraft', icon: 'Building2' },
-      { label: 'Location', value: 'Chennai, Tamil Nadu', icon: 'Clock' },
-      { label: 'Platform', value: 'Website Development', icon: 'Monitor' },
-      { label: 'Project Type', value: 'Business Website', icon: 'Briefcase' }
-    ],
-    colors: {
-      primary: '#1E293B',
-      secondary: '#F59E0B'
-    }
-  },
-  {
     id: 'happy-walls',
     slug: 'happy-walls',
     brandName: 'Happy Walls',
@@ -108,7 +75,7 @@ export const CLIENTS_MASTER = [
     categories: ['Website Design', 'Wall Art'],
     status: 'completed',
     isRecent: true,
-    displayOrder: 2,
+    displayOrder: 3,
     snapshot: [
       { label: 'Industry', value: 'Wall Art & Posters', icon: 'Building2' },
       { label: 'Location', value: 'Chennai, Tamil Nadu', icon: 'Clock' },
@@ -117,6 +84,39 @@ export const CLIENTS_MASTER = [
     ],
     colors: {
       primary: '#EAB308',
+      secondary: '#111827'
+    }
+  },
+  {
+    id: 'prince-holidays',
+    slug: 'prince-holidays',
+    brandName: 'Prince Holidays',
+    logo: '/brandlogo/princeholidays.webp',
+    logoSubLabel: 'Tours & Travels',
+    category: 'Tours & Travels',
+    categoryPill: 'TOURS & TRAVELS WEBSITE',
+    industry: 'Tours & Travel Operator',
+    location: 'Tirunelveli, Tamil Nadu',
+    website: 'https://princeholidays.think2xcreate.com/',
+    backgroundImage: '/projects/princeholidays_desktopview.webp',
+    mobileImage: '/projects/princeholidays_mobileview.webp',
+    tagline: 'Group Tours, Family Trips & Custom Travel Experiences',
+    description: 'A custom travel and tour website built for Prince Holidays in Tirunelveli, showcasing hill station trips, family vacations, college industrial visits, school excursions, and group bus travel.',
+    shortDescription: 'Curated family trips, hill station tours, college industrial visits, and group bus travel from Tirunelveli.',
+    primaryService: 'Website Development',
+    services: ['Website Development'],
+    categories: ['Website Design', 'Tours & Travels'],
+    status: 'completed',
+    isRecent: true,
+    displayOrder: 1,
+    snapshot: [
+      { label: 'Industry', value: 'Tours & Travels', icon: 'Globe' },
+      { label: 'Location', value: 'Tirunelveli, Tamil Nadu', icon: 'Clock' },
+      { label: 'Platform', value: 'Website Development', icon: 'Monitor' },
+      { label: 'Project Type', value: 'Travel & Tour Website', icon: 'Briefcase' }
+    ],
+    colors: {
+      primary: '#EA580C',
       secondary: '#111827'
     }
   },
@@ -382,30 +382,44 @@ export const CLIENTS_MASTER = [
       primary: '#10B981',
       secondary: '#1E293B'
     }
-  }
+  },
+  {
+    id: 'creative-interiors-woodcraft',
+    slug: 'creative-interiors-woodcraft',
+    brandName: 'Creative Interiors & Woodcraft',
+    logo: 'CI',
+    logoSubLabel: 'Interiors & Woodcraft',
+    category: 'Interior Design & Woodcraft',
+    categoryPill: 'RESIDENTIAL INTERIORS',
+    industry: 'Interior Design & Custom Woodwork',
+    location: 'Chennai, Tamil Nadu',
+    website: 'https://creativeinteriorsandwoodcraft.think2xcreate.com/',
+    backgroundImage: '/projects/creativeinteriors_desktopview.webp',
+    mobileImage: '/projects/creativeinteriors_mobileview.webp',
+    tagline: 'Interiors made for everyday life.',
+    description: 'A residential interior design and custom woodcraft website built to present kitchens, wardrobes, and complete home interiors for families across Chennai and Tamil Nadu.',
+    shortDescription: 'We design kitchens, wardrobes, and complete residential interiors for families across Chennai and Tamil Nadu.',
+    primaryService: 'Website Development',
+    services: ['Website Development'],
+    categories: ['Website Design', 'Interiors'],
+    status: 'completed',
+    isRecent: true,
+    displayOrder: 2,
+    snapshot: [
+      { label: 'Industry', value: 'Interior Design & Woodcraft', icon: 'Building2' },
+      { label: 'Location', value: 'Chennai, Tamil Nadu', icon: 'Clock' },
+      { label: 'Platform', value: 'Website Development', icon: 'Monitor' },
+      { label: 'Project Type', value: 'Business Website', icon: 'Briefcase' }
+    ],
+    colors: {
+      primary: '#1E293B',
+      secondary: '#F59E0B'
+    }
+  },
 ];
 
 export const PROJECTS_MASTER = [
   // ── 1. WEBSITE PROJECTS (Recent Completed Work First) ───────────────────
-  {
-    id: 'web-creative-interiors',
-    clientId: 'creative-interiors-woodcraft',
-    serviceId: 'website-development',
-    title: 'Creative Interiors & Woodcraft',
-    category: 'Business Websites',
-    categoryPill: 'RESIDENTIAL INTERIORS',
-    headline: 'Interiors made for everyday life.',
-    description: 'We design kitchens, wardrobes, and complete residential interiors for families across Chennai and Tamil Nadu.',
-    deliverables: ['Responsive Website Layout', 'Portfolio Showcase', 'Consultation CTA Flow', 'Mobile-First Design'],
-    techStack: ['React', 'Tailwind CSS', 'Vite'],
-    isRecent: true,
-    externalUrl: 'https://creativeinteriorsandwoodcraft.think2xcreate.com/',
-    media: {
-      type: 'website',
-      desktopImage: '/projects/creativeinteriors_desktopview.webp',
-      mobileImage: '/projects/creativeinteriors_mobileview.webp'
-    }
-  },
   {
     id: 'web-happy-walls',
     clientId: 'happy-walls',
@@ -423,6 +437,25 @@ export const PROJECTS_MASTER = [
       type: 'website',
       desktopImage: '/projects/happywalls_desktopview.webp',
       mobileImage: '/projects/happywalls_mobileview.webp'
+    }
+  },
+  {
+    id: 'web-prince-holidays',
+    clientId: 'prince-holidays',
+    serviceId: 'website-development',
+    title: 'Prince Holidays',
+    category: 'Business Websites',
+    categoryPill: 'TOURS & TRAVELS WEBSITE',
+    headline: 'Group Tours, Family Trips & Custom Travel Experiences.',
+    description: 'Interactive travel showcase presenting family trips, Munnar & Ooty hill station tours, group tourist bus travel, and Plan a Trip booking inquiries from Tirunelveli.',
+    deliverables: ['Interactive Showcase UI', 'Experience & Destination Highlights', 'Plan a Trip Inquiry Flow', 'Mobile-First Responsive Design'],
+    techStack: ['React', 'Tailwind CSS', 'Vite'],
+    isRecent: true,
+    externalUrl: 'https://princeholidays.think2xcreate.com/',
+    media: {
+      type: 'website',
+      desktopImage: '/projects/princeholidays_desktopview.webp',
+      mobileImage: '/projects/princeholidays_mobileview.webp'
     }
   },
   {
@@ -513,6 +546,25 @@ export const PROJECTS_MASTER = [
       type: 'website',
       desktopImage: '/projects/rudradharunpackersandmovers_desktopview.webp',
       mobileImage: '/projects/rudradharunpackersandmovers_mobileview.webp'
+    }
+  },
+  {
+    id: 'web-creative-interiors',
+    clientId: 'creative-interiors-woodcraft',
+    serviceId: 'website-development',
+    title: 'Creative Interiors & Woodcraft',
+    category: 'Business Websites',
+    categoryPill: 'RESIDENTIAL INTERIORS',
+    headline: 'Interiors made for everyday life.',
+    description: 'We design kitchens, wardrobes, and complete residential interiors for families across Chennai and Tamil Nadu.',
+    deliverables: ['Responsive Website Layout', 'Portfolio Showcase', 'Consultation CTA Flow', 'Mobile-First Design'],
+    techStack: ['React', 'Tailwind CSS', 'Vite'],
+    isRecent: true,
+    externalUrl: 'https://creativeinteriorsandwoodcraft.think2xcreate.com/',
+    media: {
+      type: 'website',
+      desktopImage: '/projects/creativeinteriors_desktopview.webp',
+      mobileImage: '/projects/creativeinteriors_mobileview.webp'
     }
   },
 
