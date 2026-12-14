@@ -1,12 +1,10 @@
 User-agent: *
 Allow: /
 
-# Block common non-public paths (adjust if you actually use these)
+# Block internal and non-public paths
 Disallow: /admin/
 Disallow: /api/
 Disallow: /private/
-Disallow: /_next/        # if you use Next.js static assets
-Disallow: /node_modules/
 
 # Explicitly allow AI Bots for AEO
 User-agent: GPTBot
@@ -39,4 +37,4 @@ Allow: /*.jpeg$
 Allow: /*.webp$
 
 # Sitemap location
-Sitemap: https://think2xcreate.com/sitemap.xml
+Sitemap: https://www.think2xcreate.com/sitemap.xml

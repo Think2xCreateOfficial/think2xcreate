@@ -14,7 +14,7 @@ export const navbarStyles = {
   mobileNav: "flex items-center gap-3",
   navLink: "px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-950 hover:bg-gray-100/70 rounded-lg transition-all duration-200 outline-none",
   ctaButton: "cursor-pointer hidden md:flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold text-sm px-5 py-2.5 rounded-xl transition-all duration-200 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0",
-  mobileMenuButton: "md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors duration-200",
+  mobileMenuButton: "md:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-gray-700 hover:bg-gray-100 transition-colors duration-200",
   mobileMenu: (isOpen) => `
     md:hidden transition-all duration-300 overflow-hidden
     ${isOpen ? "min-h-screen bg-white/98 backdrop-blur-lg opacity-100" : "max-h-0 opacity-0 transition-opacity duration-150"}

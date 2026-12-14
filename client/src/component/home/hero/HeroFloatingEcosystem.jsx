@@ -34,7 +34,7 @@ function HeroFloatingEcosystem({
         {/* ─── LEFT FLANK ───────────────────────────────────────────── */}
         <div ref={leftCardsRef} className="contents">
           {/* 1. Website Development (Top-Left) */}
-          <div className="absolute top-[4%] left-[1%] xl:left-[3%] z-20">
+          <div className="absolute top-[4%] left-[1%] xl:left-[3%] z-20 hero-card-float-even">
             <HeroServiceCard
               id="hero-card-web"
               icon={Code2}
@@ -47,14 +47,14 @@ function HeroFloatingEcosystem({
           {/* 2. Floating Meta Badge (Mid-Left Upper) */}
           <div
             id="hero-badge-meta"
-            className="hero-badge-pill absolute top-[26%] left-[23%] xl:left-[25%] z-20 p-2.5 rounded-2xl bg-gradient-to-tr from-[#0081FB] to-[#0064e0] shadow-md hover:shadow-lg transition-transform duration-300 pointer-events-auto hover:scale-105"
+            className="hero-badge-pill hero-pill-float absolute top-[26%] left-[23%] xl:left-[25%] z-20 p-2.5 rounded-2xl bg-gradient-to-tr from-[#0081FB] to-[#0064e0] shadow-md hover:shadow-lg transition-transform duration-300 pointer-events-auto hover:scale-105"
             title="Meta Certified Ads Management"
           >
             <MetaIcon className="w-5 h-5 text-white" />
           </div>
 
           {/* 3. Meta Ads Management (Mid-Left) */}
-          <div className="absolute top-[40%] left-[0%] xl:left-[2%] z-20">
+          <div className="absolute top-[40%] left-[0%] xl:left-[2%] z-20 hero-card-float-odd">
             <HeroServiceCard
               id="hero-card-meta"
               icon={Megaphone}
@@ -67,7 +67,7 @@ function HeroFloatingEcosystem({
           {/* 4. Social Media Platform Cluster Badge (Lower Left) */}
           <div
             id="hero-badge-social"
-            className="hero-badge-pill absolute bottom-[28%] left-[5%] xl:left-[8%] z-20 flex items-center gap-2 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full border border-slate-100 shadow-md pointer-events-auto hover:shadow-lg transition-all duration-300"
+            className="hero-badge-pill hero-pill-float absolute bottom-[28%] left-[5%] xl:left-[8%] z-20 flex items-center gap-2 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full border border-slate-100 shadow-md pointer-events-auto hover:shadow-lg transition-all duration-300"
           >
             <InstagramIcon className="w-4 h-4" />
             <FacebookIcon className="w-4 h-4" />
@@ -75,7 +75,7 @@ function HeroFloatingEcosystem({
           </div>
 
           {/* 5. Social Media Management (Bottom-Left) */}
-          <div className="absolute bottom-[4%] left-[1%] xl:left-[3%] z-20">
+          <div className="absolute bottom-[4%] left-[1%] xl:left-[3%] z-20 hero-card-float-even">
             <HeroServiceCard
               id="hero-card-social"
               icon={Share2}
@@ -94,7 +94,7 @@ function HeroFloatingEcosystem({
         {/* ─── RIGHT FLANK ──────────────────────────────────────────── */}
         <div ref={rightCardsRef} className="contents">
           {/* 1. Photo & Video Editing (Top-Right) */}
-          <div className="absolute top-[4%] right-[1%] xl:right-[3%] z-20">
+          <div className="absolute top-[4%] right-[1%] xl:right-[3%] z-20 hero-card-float-odd">
             <HeroServiceCard
               id="hero-card-video"
               icon={Video}
@@ -107,14 +107,14 @@ function HeroFloatingEcosystem({
           {/* 2. Floating Clapperboard Badge (Mid-Right Upper) */}
           <div
             id="hero-badge-clapper"
-            className="hero-badge-pill absolute top-[24%] right-[23%] xl:right-[25%] z-20 p-2.5 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-100 shadow-md hover:shadow-lg transition-transform duration-300 pointer-events-auto hover:scale-105"
+            className="hero-badge-pill hero-pill-float absolute top-[24%] right-[23%] xl:right-[25%] z-20 p-2.5 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-100 shadow-md hover:shadow-lg transition-transform duration-300 pointer-events-auto hover:scale-105"
             title="Short-Form Video & Reel Production"
           >
             <ClapperIcon className="w-5 h-5 text-slate-800" />
           </div>
 
           {/* 3. Google Ads Management (Mid-Right) */}
-          <div className="absolute top-[40%] right-[0%] xl:right-[2%] z-20">
+          <div className="absolute top-[40%] right-[0%] xl:right-[2%] z-20 hero-card-float-even">
             <HeroServiceCard
               id="hero-card-google"
               icon={GoogleAdsIcon}
@@ -127,14 +127,14 @@ function HeroFloatingEcosystem({
           {/* 4. Floating SEO Trend Growth Badge (Lower Right) */}
           <div
             id="hero-badge-growth"
-            className="hero-badge-pill absolute bottom-[28%] right-[5%] xl:right-[8%] z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full border border-slate-100 shadow-md pointer-events-auto hover:shadow-lg transition-all duration-300"
+            className="hero-badge-pill hero-pill-float absolute bottom-[28%] right-[5%] xl:right-[8%] z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full border border-slate-100 shadow-md pointer-events-auto hover:shadow-lg transition-all duration-300"
           >
             <TrendGrowthIcon className="w-4 h-4 text-emerald-500" />
             <span className="text-[10px] font-bold text-slate-700 uppercase tracking-wider">Growth</span>
           </div>
 
           {/* 5. SEO Optimization (Bottom-Right) */}
-          <div className="absolute bottom-[4%] right-[1%] xl:right-[3%] z-20">
+          <div className="absolute bottom-[4%] right-[1%] xl:right-[3%] z-20 hero-card-float-odd">
             <HeroServiceCard
               id="hero-card-seo"
               icon={Search}
@@ -218,7 +218,7 @@ function HeroFloatingEcosystem({
         {/* 1. Website Development (Top-Left beside shoulders) */}
         <div
           id="mobile-pill-web"
-          className="mobile-floating-pill absolute top-[8%] left-1 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-slate-100 shadow-sm"
+          className="mobile-floating-pill hero-pill-float absolute top-[8%] left-1 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-slate-100 shadow-sm"
         >
           <div className="w-4 h-4 rounded-md bg-blue-600 text-white flex items-center justify-center">
             <Code2 className="w-2.5 h-2.5" />
@@ -229,7 +229,7 @@ function HeroFloatingEcosystem({
         {/* 2. Meta Ads Management (Mid-Left beside elbow) */}
         <div
           id="mobile-pill-meta"
-          className="mobile-floating-pill absolute top-[30%] left-0.5 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-slate-100 shadow-sm"
+          className="mobile-floating-pill hero-pill-float absolute top-[30%] left-0.5 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-slate-100 shadow-sm"
         >
           <div className="w-4 h-4 rounded-md bg-sky-500 text-white flex items-center justify-center">
             <Megaphone className="w-2.5 h-2.5" />
@@ -240,7 +240,7 @@ function HeroFloatingEcosystem({
         {/* 3. Social Media Management (Lower-Left beside knees) */}
         <div
           id="mobile-pill-social"
-          className="mobile-floating-pill absolute bottom-[14%] left-1 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-slate-100 shadow-sm"
+          className="mobile-floating-pill hero-pill-float absolute bottom-[14%] left-1 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-slate-100 shadow-sm"
         >
           <div className="flex items-center gap-1">
             <InstagramIcon className="w-3.5 h-3.5" />
@@ -252,7 +252,7 @@ function HeroFloatingEcosystem({
         {/* 4. Video & Photo Editing (Top-Right beside shoulders) */}
         <div
           id="mobile-pill-video"
-          className="mobile-floating-pill absolute top-[8%] right-1 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-slate-100 shadow-sm"
+          className="mobile-floating-pill hero-pill-float absolute top-[8%] right-1 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-slate-100 shadow-sm"
         >
           <div className="w-4 h-4 rounded-md bg-rose-500 text-white flex items-center justify-center">
             <Video className="w-2.5 h-2.5" />
@@ -263,7 +263,7 @@ function HeroFloatingEcosystem({
         {/* 5. Google Ads Management (Mid-Right beside elbow) */}
         <div
           id="mobile-pill-google"
-          className="mobile-floating-pill absolute top-[30%] right-0.5 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-slate-100 shadow-sm"
+          className="mobile-floating-pill hero-pill-float absolute top-[30%] right-0.5 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-slate-100 shadow-sm"
         >
           <GoogleAdsIcon className="w-3.5 h-3.5" />
           <span className="text-[10px] font-bold text-slate-800">Google Ads</span>
@@ -272,7 +272,7 @@ function HeroFloatingEcosystem({
         {/* 6. SEO Optimization (Lower-Right beside knees) */}
         <div
           id="mobile-pill-seo"
-          className="mobile-floating-pill absolute bottom-[14%] right-1 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-slate-100 shadow-sm"
+          className="mobile-floating-pill hero-pill-float absolute bottom-[14%] right-1 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-slate-100 shadow-sm"
         >
           <TrendGrowthIcon className="w-3.5 h-3.5 text-emerald-500" />
           <span className="text-[10px] font-bold text-slate-800">SEO Growth</span>

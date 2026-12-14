@@ -27,8 +27,8 @@ export const ServiceBestWork = ({ data }) => {
       case 'photo-video-editing':
         return (
           <>
-            <CreativeShowcase showViewAll={false} className="mb-8" />
             <VideoShowcase showViewAll={false} className="mb-0" />
+            <CreativeShowcase showViewAll={false} className="mb-8" />
           </>
         );
 

@@ -27,7 +27,7 @@ export const ServiceHero = ({ data }) => {
         <nav className="flex items-center gap-2 text-xs font-semibold text-gray-500 mb-6">
           <Link to="/" className="hover:text-gray-900 transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-          <Link to="/our-work" className="hover:text-gray-900 transition-colors">Services</Link>
+          <Link to="/services/website-development" className="hover:text-gray-900 transition-colors">Services</Link>
           <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
           <span className="text-gray-900 font-bold">{title}</span>
         </nav>
@@ -38,8 +38,8 @@ export const ServiceHero = ({ data }) => {
             OUR SERVICE
           </span>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 tracking-tight leading-tight mb-4">
-            {title}
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-gray-900 tracking-tight leading-tight mb-4">
+            {data.heroH1 || title}
           </h1>
 
           <p className="text-gray-600 text-base sm:text-lg font-medium leading-relaxed mb-6 max-w-2xl mx-auto">

@@ -2,7 +2,7 @@
 export const footerStyles = {
   footer: "bg-gray-900 border-t border-gray-800 text-gray-400",
   container: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 md:pb-6",
-  grid: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12",
+  grid: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8",
   
   // Brand column styles
   brandColumn: "flex flex-col gap-5 border-b lg:border-b-0 lg:border-r border-gray-800 pb-4 lg:pb-0 lg:pr-4",

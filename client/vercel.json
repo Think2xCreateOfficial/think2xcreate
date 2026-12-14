@@ -1,6 +1,32 @@
 {
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "think2xcreate.com"
+        }
+      ],
+      "destination": "https://www.think2xcreate.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/:path*",
+      "destination": "/our-work",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/our-work",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/services/website-development",
+      "permanent": true
+    },
+    {
       "source": "/services/meta-ads",
       "destination": "/services/meta-ads-management",
       "permanent": true
@@ -72,6 +98,24 @@
     },
     {
       "source": "/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(images|brandlogo|projects)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.(?:webp|png|jpg|jpeg|svg|ico|woff2?|ttf|eot))",
       "headers": [
         {
           "key": "Cache-Control",

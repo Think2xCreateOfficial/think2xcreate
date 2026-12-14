@@ -3,6 +3,7 @@ import SEO from '../component/common/SEO';
 import ContactFormSection from '../component/contact/ContactFormSection';
 import OfficeMapSection from '../component/contact/OfficeMapSection';
 import ContactFaqSection from '../component/contact/ContactFaqSection';
+import { contactFaqs } from '../utils/constant/contactData';
 
 /**
  * Contact Us Page Component
@@ -14,7 +15,7 @@ import ContactFaqSection from '../component/contact/ContactFaqSection';
 export const ContactPage = () => {
   return (
     <>
-      <SEO />
+      <SEO dynamicData={{ faqs: contactFaqs }} />
       <ContactFormSection />
       <OfficeMapSection />
       <ContactFaqSection />

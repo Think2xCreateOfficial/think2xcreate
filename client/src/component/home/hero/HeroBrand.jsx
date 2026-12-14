@@ -11,7 +11,7 @@ import { SparkDoodle } from './HeroIcons';
  * enabling staggered character reveals, dimensional rotation, and the signature "2x" brand bloom.
  */
 function HeroBrand({
-  badgeRef,
+  _badgeRef,
   headlineRef,
   wordThinkRef,
   word2xRef,
@@ -31,13 +31,13 @@ function HeroBrand({
       </div>
 
       {/* Agency Authority Pill Badge */}
-      <div
+      {/* <div
         ref={badgeRef}
         className="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-1.5 rounded-full bg-amber-50/90 border border-amber-200/70 shadow-xs text-[10px] sm:text-xs font-bold text-amber-900 tracking-wider uppercase mb-2 sm:mb-3 select-none backdrop-blur-xs"
       >
         <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
         <span>DIGITAL MARKETING AGENCY</span>
-      </div>
+      </div> */}
 
       {/* Primary Semantic H1: Think2xCreate (GSAP Masked Character Stage) */}
       <h1
@@ -69,10 +69,10 @@ function HeroBrand({
         {/* Word: 2x (Signature Brand Accent with Glow Bloom) */}
         <span
           ref={word2xRef}
-          className="inline-flex relative text-amber-400 mx-0.5 sm:mx-1 font-black"
+          className="inline-flex relative text-amber-600 mx-0.5 sm:mx-1 font-black"
           style={{
             textShadow:
-              '0 0 50px rgba(251, 191, 36, 0.5), 0 3px 12px rgba(245, 158, 11, 0.35)',
+              '0 0 35px rgba(245, 158, 11, 0.4), 0 2px 8px rgba(217, 119, 6, 0.25)',
           }}
         >
           {twoXChars.map((char, index) => (
@@ -117,13 +117,13 @@ function HeroBrand({
           <span className="inline-block gs-tagline-item text-slate-800">Ideas</span>
         </span>
         <span className="inline-block overflow-hidden">
-          <span className="inline-block gs-tagline-item text-amber-500 font-black text-xs sm:text-lg">→</span>
+          <span className="inline-block gs-tagline-item text-amber-600 font-black text-xs sm:text-lg">→</span>
         </span>
         <span className="inline-block overflow-hidden">
           <span className="inline-block gs-tagline-item text-slate-800">Strategy</span>
         </span>
         <span className="inline-block overflow-hidden">
-          <span className="inline-block gs-tagline-item text-amber-500 font-black text-xs sm:text-lg">→</span>
+          <span className="inline-block gs-tagline-item text-amber-600 font-black text-xs sm:text-lg">→</span>
         </span>
         <span className="inline-block overflow-hidden">
           <span className="inline-block gs-tagline-item text-slate-950 font-extrabold bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950 bg-clip-text text-transparent">

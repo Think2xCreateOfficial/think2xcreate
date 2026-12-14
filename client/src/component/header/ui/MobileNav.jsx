@@ -44,8 +44,10 @@ function MobileNav({ content, isOpen, onClose, styles }) {
             return (
               <div key={link.id} className="flex flex-col">
                 <button
+                  type="button"
                   onClick={(e) => handleNavLinkClick(e, link)}
                   className={`${styles.mobileNavLink} flex items-center justify-between w-full text-left font-medium`}
+                  aria-expanded={isDropdownOpen}
                 >
                   <span>{link.label}</span>
                   <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isDropdownOpen ? 'rotate-180 text-yellow-600' : 'text-gray-400'}`} />

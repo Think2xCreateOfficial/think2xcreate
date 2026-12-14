@@ -30,9 +30,9 @@ function HeroServiceCard({
 
       {/* Text Details */}
       <div className="flex flex-col text-left min-w-0 pr-1">
-        <h2 className="text-xs sm:text-sm font-bold text-slate-900 leading-tight tracking-tight whitespace-nowrap group-hover:text-amber-600 transition-colors duration-200">
+        <span className="block text-xs sm:text-sm font-bold text-slate-900 leading-tight tracking-tight whitespace-nowrap group-hover:text-amber-600 transition-colors duration-200">
           {title}
-        </h2>
+        </span>
         {subtitle && (
           <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium tracking-normal whitespace-nowrap mt-0.5 flex items-center gap-1">
             {subtitle}

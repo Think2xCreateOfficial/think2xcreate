@@ -1,4 +1,4 @@
-export const generateQuotationPDF = async (clientData, budgetDetails) => {
+﻿export const generateQuotationPDF = async (clientData, budgetDetails) => {
   const { jsPDF } = await import('jspdf');
   const { name, businessName, phone } = clientData;
   const { totalBudget, businessType, allocations } = budgetDetails;
@@ -6,7 +6,8 @@ export const generateQuotationPDF = async (clientData, budgetDetails) => {
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
-    format: 'a4'
+    format: 'a4',
+    compress: true
   });
 
   // Color Palette
@@ -41,7 +42,7 @@ export const generateQuotationPDF = async (clientData, budgetDetails) => {
   doc.setFontSize(9);
   doc.setTextColor(200, 200, 200);
   doc.text('Premium Digital Marketing & Creative Agency', 20, 26);
-  doc.text('Tirunelveli, Tamil Nadu. | admin@think2xcreate.com', 20, 31);
+  doc.text('Tirunelveli, Tamil Nadu. | hello@think2xcreate.com', 20, 31);
 
   // Document Title (Right-aligned in header)
   doc.setTextColor(accentColor[0], accentColor[1], accentColor[2]);
@@ -59,7 +60,7 @@ export const generateQuotationPDF = async (clientData, budgetDetails) => {
   doc.setFont('Helvetica', 'normal');
   doc.setFontSize(8);
   doc.text(`Date: ${today}`, 190, 28, { align: 'right' });
-  doc.text(`Quote Ref: T2XC-${Math.floor(100000 + Math.random() * 900000)}`, 190, 33, { align: 'right' });
+  doc.text(`Quote Ref: QTC-${Math.floor(100000 + Math.random() * 900000)}`, 190, 33, { align: 'right' });
 
   // Reset text color
   doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
@@ -144,7 +145,7 @@ export const generateQuotationPDF = async (clientData, budgetDetails) => {
     doc.text(splitText, 75, currentY + 6);
 
     // Budget column
-    const amount = `₹${item.amount.toLocaleString('en-IN')}`;
+    const amount = `Rs. ${item.amount.toLocaleString('en-IN')}`;
     doc.text(amount, 185, currentY + 6, { align: 'right' });
 
     // Move Y based on deliverables split text height
@@ -169,13 +170,12 @@ export const generateQuotationPDF = async (clientData, budgetDetails) => {
 
   doc.setFontSize(14);
   doc.setTextColor(accentColor[0], accentColor[1], accentColor[2]);
-  doc.text(`₹${totalBudget.toLocaleString('en-IN')}`, 25, currentY + 16);
+  doc.text(`Rs. ${totalBudget.toLocaleString('en-IN')}`, 25, currentY + 16);
 
   // Estimates columns (Right side of summary box)
   let estReach = 0;
   let estLeads = 0;
 
-  // Simple conversion estimation algorithm based on selected budget
   if (totalBudget <= 15000) {
     estReach = totalBudget * 3.5;
     estLeads = Math.floor(totalBudget * 0.005);
@@ -194,21 +194,21 @@ export const generateQuotationPDF = async (clientData, budgetDetails) => {
 
   doc.setFont('Helvetica', 'normal');
   doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
-  doc.text(`Estimated Ad / Brand Reach:`, 95, currentY + 14);
+  doc.text('Estimated Ad / Brand Reach:', 95, currentY + 14);
   doc.setFont('Helvetica', 'bold');
   doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
   doc.text(`${Math.floor(estReach).toLocaleString('en-IN')}+ Users`, 152, currentY + 14);
 
   doc.setFont('Helvetica', 'normal');
   doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
-  doc.text(`Estimated High-Intent Inquiries:`, 95, currentY + 20);
+  doc.text('Estimated High-Intent Inquiries:', 95, currentY + 20);
   doc.setFont('Helvetica', 'bold');
   doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
   doc.text(`${Math.floor(estLeads)} - ${Math.floor(estLeads * 1.5)} Leads`, 152, currentY + 20);
 
   doc.setFont('Helvetica', 'normal');
   doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
-  doc.text(`Estimated Conversion ROI Rate:`, 95, currentY + 26);
+  doc.text('Estimated Conversion ROI Rate:', 95, currentY + 26);
   doc.setFont('Helvetica', 'bold');
   doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
   doc.text('3.5x to 5.2x ROI', 152, currentY + 26);
@@ -248,7 +248,6 @@ export const generateQuotationPDF = async (clientData, budgetDetails) => {
   doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
   doc.text('This quotation is an estimated proposal based on current agency client bandwidth and advertising market rates. Valid for 7 days.', 20, currentY + 5);
 
-  // Professional digital signature placeholder on right
   doc.setDrawColor(borderColor[0], borderColor[1], borderColor[2]);
   doc.line(140, currentY + 6, 185, currentY + 6);
   doc.setFont('Helvetica', 'bold');
@@ -259,6 +258,5 @@ export const generateQuotationPDF = async (clientData, budgetDetails) => {
   doc.setFontSize(7.5);
   doc.text('Think2xCreate Agency Team', 140, currentY + 14);
 
-  // SAVE FILE
   doc.save(`Think2xCreate-Quotation-${businessName.replace(/\s+/g, '_')}.pdf`);
 };

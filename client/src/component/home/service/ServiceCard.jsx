@@ -1,7 +1,16 @@
-import * as LucideIcons from "lucide-react";
+import { MousePointerClick, Users, FileText, Video, Zap } from "lucide-react";
+
+// Explicit icon registry to allow full bundler tree-shaking
+const ICON_MAP = {
+  MousePointerClick,
+  Users,
+  FileText,
+  Video,
+  Zap
+};
 
 function ServiceCard({ icon, title, tagline, description, styles }) {
-  const Icon = LucideIcons[icon] || LucideIcons.Zap;
+  const Icon = ICON_MAP[icon] || Zap;
 
   return (
     <div className={styles.card}>

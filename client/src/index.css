@@ -1,10 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html, body {
+html,
+body {
   overflow-x: hidden;
 }
 
@@ -12,6 +11,7 @@ html, body {
   html {
     scroll-behavior: smooth;
   }
+
   body {
     @apply antialiased text-gray-900;
   }
@@ -60,6 +60,7 @@ html, body {
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -69,92 +70,358 @@ html, body {
   0% {
     transform: translateX(-50%);
   }
+
   100% {
     transform: translateX(0%);
   }
 }
 
 @media (max-width: 640px) {
+
   .marquee,
   .marquee-reverse {
-    animation-duration: 35s; /* slower on mobile */
+    animation-duration: 35s;
+    /* slower on mobile */
   }
 }
 
 @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(22px); }
-    to   { opacity: 1; transform: translateY(0);    }
-  }
- 
-  @keyframes slideInRight {
-    from { opacity: 0; transform: translateX(32px); }
-    to   { opacity: 1; transform: translateX(0);    }
-  }
- 
-  @keyframes floatCard {
-    0%, 100% { transform: translateY(0px);  }
-    50%       { transform: translateY(-7px); }
-  }
- 
-  @keyframes smokeDrift1 {
-    0%,100% { transform: translate(0, 0)      scale(1);    opacity: 0.13; }
-    40%     { transform: translate(28px,-18px) scale(1.06); opacity: 0.08; }
-    75%     { transform: translate(-14px,12px) scale(0.96); opacity: 0.15; }
-  }
- 
-  @keyframes smokeDrift2 {
-    0%,100% { transform: translate(0, 0)      scale(1);    opacity: 0.09; }
-    50%     { transform: translate(-22px,18px) scale(1.09); opacity: 0.05; }
-  }
- 
-  @keyframes smokeDrift3 {
-    0%,100% { transform: translate(0, 0)     scale(1);    opacity: 0.07; }
-    50%     { transform: translate(18px,-12px) scale(1.05); opacity: 0.11; }
-  }
- 
-  /* Entrance animations — fill-mode keeps final state */
-  .h-fade-up   { opacity: 0; animation: fadeUp        0.65s cubic-bezier(.22,.68,0,1.2) forwards; }
-  .h-slide-in  { opacity: 0; animation: slideInRight  0.70s cubic-bezier(.22,.68,0,1.2) forwards; }
- 
-  /* Floating cards */
-  .h-float-1   { animation: floatCard 3.2s ease-in-out infinite; }
-  .h-float-2   { animation: floatCard 3.8s ease-in-out 1.6s infinite; }
- 
-  /* Smoke blobs */
-  .h-smoke-1   { animation: smokeDrift1  9s ease-in-out infinite; }
-  .h-smoke-2   { animation: smokeDrift2 11s ease-in-out infinite; }
-  .h-smoke-3   { animation: smokeDrift3 13s ease-in-out infinite; }
- 
-  /* Stagger helpers — keep in-sync with heroStyles animDelays */
-  .h-d0   { animation-delay:   0ms; }
-  .h-d100 { animation-delay: 100ms; }
-  .h-d200 { animation-delay: 200ms; }
-  .h-d300 { animation-delay: 300ms; }
- 
-  /* Respect reduced-motion preferences */
-  @media (prefers-reduced-motion: reduce) {
-    .h-fade-up, .h-slide-in { animation: none; opacity: 1; }
-    .h-float-1, .h-float-2  { animation: none; }
-    .h-smoke-1, .h-smoke-2, .h-smoke-3 { animation: none; }
-    .page-transition, .slide-crossfade { animation: none; opacity: 1; }
+  from {
+    opacity: 0;
+    transform: translateY(22px);
   }
 
-  /* Smooth page & section transition animations */
-  @keyframes pageFadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
   }
 
-  .page-transition {
-    animation: pageFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes floatCard {
+
+  0%,
+  100% {
+    transform: translateY(0px);
   }
 
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes smokeDrift1 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.13;
+  }
+
+  40% {
+    transform: translate(28px, -18px) scale(1.06);
+    opacity: 0.08;
+  }
+
+  75% {
+    transform: translate(-14px, 12px) scale(0.96);
+    opacity: 0.15;
+  }
+}
+
+@keyframes smokeDrift2 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.09;
+  }
+
+  50% {
+    transform: translate(-22px, 18px) scale(1.09);
+    opacity: 0.05;
+  }
+}
+
+/* Think2xCreate Branded Infinity SVG Loader Animation (#t2xc-outline / .t2xc-infinity-outline) */
+#t2xc-outline,
+.t2xc-infinity-outline {
+  stroke-dasharray: 2.42777px, 242.77666px;
+  stroke-dashoffset: 0;
+  animation: t2xcInfinityAnim 1.6s linear infinite;
+}
+
+@keyframes t2xcInfinityAnim {
+  12.5% {
+    stroke-dasharray: 33.98873px, 242.77666px;
+    stroke-dashoffset: -26.70543px;
+  }
+
+  43.75% {
+    stroke-dasharray: 84.97183px, 242.77666px;
+    stroke-dashoffset: -84.97183px;
+  }
+
+  100% {
+    stroke-dasharray: 2.42777px, 242.77666px;
+    stroke-dashoffset: -240.34889px;
+  }
+}
+
+/* Think2xCreate Branded SVG Stroke Path Loader Animations */
+@keyframes t2xcPathDraw {
+  0% {
+    stroke-dashoffset: 220;
+  }
+
+  50% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -220;
+  }
+}
+
+@keyframes t2xcAccentDraw {
+
+  0%,
+  15% {
+    stroke-dashoffset: 64;
+    opacity: 0.45;
+  }
+
+  55% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: -64;
+    opacity: 0.45;
+  }
+}
+
+@keyframes t2xcLineSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.t2xc-svg-stroke {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: t2xcPathDraw 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.t2xc-svg-pulse {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+  animation: t2xcAccentDraw 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.t2xc-svg-line {
+  animation: t2xcLineSlide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes smokeDrift3 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.07;
+  }
+
+  50% {
+    transform: translate(18px, -12px) scale(1.05);
+    opacity: 0.11;
+  }
+}
+
+/* Entrance animations — fill-mode keeps final state */
+.h-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.65s cubic-bezier(.22, .68, 0, 1.2) forwards;
+}
+
+.h-slide-in {
+  opacity: 0;
+  animation: slideInRight 0.70s cubic-bezier(.22, .68, 0, 1.2) forwards;
+}
+
+/* Floating cards */
+.h-float-1 {
+  animation: floatCard 3.2s ease-in-out infinite;
+}
+
+.h-float-2 {
+  animation: floatCard 3.8s ease-in-out 1.6s infinite;
+}
+
+/* GPU-accelerated Hero Ecosystem Floating (zero main-thread JS overhead for INP < 50ms) */
+@keyframes heroFloatCardEven {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(2px, -6px, 0);
+  }
+}
+
+@keyframes heroFloatCardOdd {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-2px, 6px, 0);
+  }
+}
+
+@keyframes heroFloatPill {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.hero-card-float-even {
+  animation: heroFloatCardEven 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-card-float-odd {
+  animation: heroFloatCardOdd 5.2s ease-in-out infinite 0.4s;
+  will-change: transform;
+}
+
+.hero-pill-float {
+  animation: heroFloatPill 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Accessible crawlable pre-render container */
+.sr-only-crawlable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Smoke blobs */
+.h-smoke-1 {
+  animation: smokeDrift1 9s ease-in-out infinite;
+}
+
+.h-smoke-2 {
+  animation: smokeDrift2 11s ease-in-out infinite;
+}
+
+.h-smoke-3 {
+  animation: smokeDrift3 13s ease-in-out infinite;
+}
+
+/* Stagger helpers — keep in-sync with heroStyles animDelays */
+.h-d0 {
+  animation-delay: 0ms;
+}
+
+.h-d100 {
+  animation-delay: 100ms;
+}
+
+.h-d200 {
+  animation-delay: 200ms;
+}
+
+.h-d300 {
+  animation-delay: 300ms;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+  .h-fade-up,
+  .h-slide-in {
+    animation: none;
+    opacity: 1;
+  }
+
+  .h-float-1,
+  .h-float-2 {
+    animation: none;
+  }
+
+  .h-smoke-1,
+  .h-smoke-2,
+  .h-smoke-3 {
+    animation: none;
+  }
+
+  .page-transition,
   .slide-crossfade {
-    animation: pageFadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: none;
+    opacity: 1;
   }
+
+  #t2xc-outline,
+  .t2xc-infinity-outline,
+  .t2xc-svg-stroke,
+  .t2xc-svg-pulse,
+  .t2xc-svg-line {
+    animation: none !important;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Smooth page & section transition animations */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: pageFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-crossfade {
+  animation: pageFadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

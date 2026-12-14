@@ -68,8 +68,8 @@ const OurWorkPage = () => {
       case 'photo-video-editing':
         return (
           <ErrorBoundary>
-            <CreativeShowcase />
             <VideoShowcase />
+            <CreativeShowcase />
           </ErrorBoundary>
         );
       case 'all-showcase':
@@ -81,9 +81,9 @@ const OurWorkPage = () => {
               <WebsiteShowcase />
             </ErrorBoundary>
 
-            {/* 02. Poster Design & Logo Design Showcase (Before Reels/Video) */}
+            {/* 02. Reels & Video Editing Showcase */}
             <ErrorBoundary>
-              <CreativeShowcase />
+              <VideoShowcase />
             </ErrorBoundary>
 
             {/* 03. Meta Ads Performance Reports Showcase */}
@@ -91,9 +91,9 @@ const OurWorkPage = () => {
               <AdsShowcase />
             </ErrorBoundary>
 
-            {/* 04. Reels & Video Editing Showcase */}
+            {/* 04. Poster Design & Logo Design Showcase (Before Reels/Video) */}
             <ErrorBoundary>
-              <VideoShowcase />
+              <CreativeShowcase />
             </ErrorBoundary>
 
             {/* 05. Social Media Management Showcase */}
@@ -113,9 +113,10 @@ const OurWorkPage = () => {
     >
       <SEO
         dynamicData={{
-          title: 'Our Works | Think2xCreate – Real Projects, Real Results',
+          title: 'Our Work & Case Studies | Think2xCreate – Digital Agency Tirunelveli',
           description:
-            'Explore our portfolio of completed projects. See how Think2xCreate drives business growth with web development, Meta ads, and social media marketing in Tirunelveli and Tamil Nadu.',
+            'Explore verified client projects by Think2xCreate across website development, Meta ads, and social media for businesses in Tirunelveli and Tamil Nadu.',
+          canonical: 'https://www.think2xcreate.com/our-work',
         }}
       />
 
@@ -136,11 +137,11 @@ const OurWorkPage = () => {
       <section className="bg-white border-t border-gray-150 pt-12 pb-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-6">
           <span className="inline-block bg-yellow-100 text-yellow-800 text-xs font-black uppercase px-4 py-1 rounded-full tracking-widest border border-yellow-300 mb-3">
-            AGENCY PORTFOLIO
+            OUR PORTFOLIO
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight leading-tight mb-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight leading-tight mb-3">
             Work That Speaks for Itself.
-          </h2>
+          </h1>
           <p className="text-sm sm:text-base text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
             From websites and campaigns to content and performance marketing, explore how we turn digital work into business-ready outcomes.
           </p>

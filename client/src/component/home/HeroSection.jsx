@@ -1,4 +1,4 @@
-import React, { useRef, useLayoutEffect } from 'react';
+import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import HeroBrand from './hero/HeroBrand';
 import HeroVisualCenter from './hero/HeroVisualCenter';
@@ -29,7 +29,7 @@ function HeroSection() {
   const badgesRef = useRef(null);
   const mobileServicesRef = useRef(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     // GSAP Responsive & Reduced Motion Context
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
@@ -39,184 +39,80 @@ function HeroSection() {
       // ──────────────────────────────────────────────────────────
       mm.add('(min-width: 1024px)', () => {
         const tl = gsap.timeline({
-          defaults: { ease: 'power3.out' },
-          onComplete: () => {
-            // Ambient Floating Loops (Phase 05: Starts only after master entrance settles)
-            const cards = containerRef.current?.querySelectorAll('.hero-floating-card');
-            const pills = containerRef.current?.querySelectorAll('.hero-badge-pill');
-
-            if (cards && cards.length > 0) {
-              cards.forEach((card, i) => {
-                const dy = (i % 2 === 0 ? -1 : 1) * (6 + (i % 3) * 2.5);
-                const dx = (i % 3 === 0 ? 1 : -1) * (3 + (i % 2) * 2);
-                const rot = (i % 2 === 0 ? 1 : -1) * (1.0 + (i % 3) * 0.3);
-                const duration = 4.2 + (i % 4) * 0.5;
-
-                gsap.to(card, {
-                  y: `+=${dy}`,
-                  x: `+=${dx}`,
-                  rotation: `+=${rot}`,
-                  duration: duration,
-                  repeat: -1,
-                  yoyo: true,
-                  ease: 'sine.inOut',
-                  delay: i * 0.15,
-                });
-              });
-            }
-
-            if (pills && pills.length > 0) {
-              pills.forEach((pill, i) => {
-                const dy = (i % 2 === 0 ? 1 : -1) * (5 + (i % 2) * 2);
-                gsap.to(pill, {
-                  y: `+=${dy}`,
-                  duration: 3.8 + (i % 3) * 0.4,
-                  repeat: -1,
-                  yoyo: true,
-                  ease: 'sine.inOut',
-                  delay: 0.2 + i * 0.1,
-                });
-              });
-            }
-          },
+          defaults: { ease: 'power3.out' }
         });
 
         // Set 3D perspective on headline
         gsap.set(headlineRef.current, { perspective: 900 });
 
-        // PHASE 01 -> 02: Authority Badge & GSAP "Animate Anything" Character Reveal
+        // Snappy Entrance Timeline (LCP & INP Optimized)
         tl.fromTo(
           badgeRef.current,
-          { opacity: 0, y: -16, scale: 0.95 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.55 }
+          { opacity: 0, y: -12, scale: 0.96 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.4 }
         )
           // 1. "Think" characters masked 3D slide-up with stagger
           .fromTo(
             '.gs-char-think',
-            {
-              yPercent: 125,
-              rotateX: -45,
-              opacity: 0,
-              filter: 'blur(5px)',
-            },
-            {
-              yPercent: 0,
-              rotateX: 0,
-              opacity: 1,
-              filter: 'blur(0px)',
-              duration: 0.8,
-              stagger: 0.04,
-              ease: 'power4.out',
-            },
-            '-=0.3'
+            { yPercent: 60, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.5, stagger: 0.025, ease: 'power3.out' },
+            '-=0.2'
           )
-          // 2. "2x" characters masked 3D slide-up with punchy bounce
+          // 2. "2x" characters masked 3D slide-up
           .fromTo(
             '.gs-char-2x',
-            {
-              yPercent: 135,
-              scale: 0.75,
-              rotateX: -60,
-              opacity: 0,
-            },
-            {
-              yPercent: 0,
-              scale: 1,
-              rotateX: 0,
-              opacity: 1,
-              duration: 0.85,
-              stagger: 0.07,
-              ease: 'back.out(2)',
-            },
-            '-=0.55'
-          )
-          // Signature 2x brand glow & energy bloom
-          .fromTo(
-            word2xRef.current,
-            {
-              scale: 1,
-              filter: 'drop-shadow(0 0 10px rgba(251,191,36,0.3))',
-            },
-            {
-              scale: 1.1,
-              filter: 'drop-shadow(0 0 35px rgba(251,191,36,0.85))',
-              duration: 0.35,
-              yoyo: true,
-              repeat: 1,
-              ease: 'power2.out',
-            },
-            '-=0.45'
+            { yPercent: 60, scale: 0.85, opacity: 0 },
+            { yPercent: 0, scale: 1, opacity: 1, duration: 0.5, stagger: 0.04, ease: 'back.out(1.5)' },
+            '-=0.35'
           )
           // 3. "Create" characters masked 3D slide-up
           .fromTo(
             '.gs-char-create',
-            {
-              yPercent: 125,
-              rotateX: -45,
-              opacity: 0,
-              filter: 'blur(5px)',
-            },
-            {
-              yPercent: 0,
-              rotateX: 0,
-              opacity: 1,
-              filter: 'blur(0px)',
-              duration: 0.8,
-              stagger: 0.04,
-              ease: 'power4.out',
-            },
-            '-=0.65'
+            { yPercent: 60, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.5, stagger: 0.025, ease: 'power3.out' },
+            '-=0.35'
           )
-          // Tagline Sequence: Ideas → Strategy → Digital Growth
+          // Tagline Sequence
           .fromTo(
             '.gs-tagline-item',
-            {
-              yPercent: 120,
-              opacity: 0,
-            },
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: 0.65,
-              stagger: 0.07,
-              ease: 'power3.out',
-            },
-            '-=0.45'
+            { yPercent: 80, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.4, stagger: 0.05, ease: 'power2.out' },
+            '-=0.3'
           )
           // CTAs Reveal
           .fromTo(
             ctaRef.current,
-            { opacity: 0, y: 14 },
-            { opacity: 1, y: 0, duration: 0.55 },
-            '-=0.35'
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.35 },
+            '-=0.25'
           )
-          // PHASE 04: Central Human Visual Rises Smoothly
+          // Human Visual Rises Smoothly (Natural opacity maintained for instant LCP)
           .fromTo(
             personRef.current,
-            { opacity: 0, y: 40, scale: 0.95 },
-            { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'power3.out' },
-            '-=0.55'
+            { y: 20, scale: 0.98 },
+            { y: 0, scale: 1, duration: 0.6, ease: 'power2.out' },
+            '-=0.35'
           )
           // Left Service Cards Stagger
           .fromTo(
             '.hidden.lg\\:block #hero-card-web, .hidden.lg\\:block #hero-card-meta, .hidden.lg\\:block #hero-card-social',
-            { opacity: 0, x: -35, y: 10, scale: 0.94 },
-            { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.7, stagger: 0.12, ease: 'power2.out' },
-            '-=0.7'
+            { opacity: 0, x: -20, scale: 0.96 },
+            { opacity: 1, x: 0, scale: 1, duration: 0.5, stagger: 0.08, ease: 'power2.out' },
+            '-=0.5'
           )
           // Right Service Cards Stagger
           .fromTo(
             '.hidden.lg\\:block #hero-card-video, .hidden.lg\\:block #hero-card-google, .hidden.lg\\:block #hero-card-seo',
-            { opacity: 0, x: 35, y: 10, scale: 0.94 },
-            { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.7, stagger: 0.12, ease: 'power2.out' },
-            '-=0.7'
+            { opacity: 0, x: 20, scale: 0.96 },
+            { opacity: 1, x: 0, scale: 1, duration: 0.5, stagger: 0.08, ease: 'power2.out' },
+            '-=0.5'
           )
           // Micro Badges Stagger
           .fromTo(
             '.hidden.lg\\:block .hero-badge-pill',
-            { opacity: 0, scale: 0.65, rotation: -8 },
-            { opacity: 1, scale: 1, rotation: 0, duration: 0.55, stagger: 0.08, ease: 'back.out(1.4)' },
-            '-=0.5'
+            { opacity: 0, scale: 0.8 },
+            { opacity: 1, scale: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(1.2)' },
+            '-=0.4'
           );
       });
 
@@ -225,91 +121,56 @@ function HeroSection() {
       // ──────────────────────────────────────────────────────────
       mm.add('(min-width: 768px) and (max-width: 1023px)', () => {
         const tl = gsap.timeline({
-          defaults: { ease: 'power3.out' },
-          onComplete: () => {
-            const cards = containerRef.current?.querySelectorAll('.md\\:block .hero-floating-card');
-            if (cards && cards.length > 0) {
-              cards.forEach((card, i) => {
-                const dy = (i % 2 === 0 ? -1 : 1) * 5;
-                gsap.to(card, {
-                  y: `+=${dy}`,
-                  duration: 4.2 + i * 0.4,
-                  repeat: -1,
-                  yoyo: true,
-                  ease: 'sine.inOut',
-                });
-              });
-            }
-          },
+          defaults: { ease: 'power2.out' }
         });
 
-        tl.fromTo(badgeRef.current, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.5 })
+        tl.fromTo(badgeRef.current, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35 })
           .fromTo(
             ['.gs-char-think', '.gs-char-2x', '.gs-char-create'],
-            { yPercent: 120, opacity: 0 },
-            { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.03, ease: 'power4.out' },
-            '-=0.25'
+            { yPercent: 60, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.45, stagger: 0.02, ease: 'power3.out' },
+            '-=0.2'
           )
-          .fromTo('.gs-tagline-item', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, stagger: 0.06 }, '-=0.4')
-          .fromTo(ctaRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
-          .fromTo(personRef.current, { opacity: 0, y: 30, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.8 }, '-=0.5')
+          .fromTo('.gs-tagline-item', { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.35, stagger: 0.04 }, '-=0.25')
+          .fromTo(ctaRef.current, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3 }, '-=0.2')
+          .fromTo(personRef.current, { y: 15, scale: 0.98 }, { y: 0, scale: 1, duration: 0.5 }, '-=0.3')
           .fromTo(
             '.md\\:block .hero-floating-card',
-            { opacity: 0, scale: 0.9, y: 14 },
-            { opacity: 1, scale: 1, y: 0, duration: 0.6, stagger: 0.1 },
-            '-=0.55'
+            { opacity: 0, scale: 0.94, y: 10 },
+            { opacity: 1, scale: 1, y: 0, duration: 0.4, stagger: 0.06 },
+            '-=0.35'
           );
       });
 
       // ──────────────────────────────────────────────────────────
-      // 3. MOBILE VIEWPORT (< 768px): ALL SERVICES FLOATING
+      // 3. MOBILE VIEWPORT (< 768px): FASTEST LCP & INP
       // ──────────────────────────────────────────────────────────
       mm.add('(max-width: 767px)', () => {
         const tl = gsap.timeline({
-          defaults: { ease: 'power2.out' },
-          onComplete: () => {
-            // Ambient Floating loops on mobile for all 6 floating pills!
-            const mobilePills = containerRef.current?.querySelectorAll('.mobile-floating-pill');
-            if (mobilePills && mobilePills.length > 0) {
-              mobilePills.forEach((pill, i) => {
-                const dy = (i % 2 === 0 ? -1 : 1) * (4 + (i % 3) * 1.5);
-                const dx = (i % 3 === 0 ? 1 : -1) * (2 + (i % 2));
-                gsap.to(pill, {
-                  y: `+=${dy}`,
-                  x: `+=${dx}`,
-                  duration: 3.6 + (i % 3) * 0.4,
-                  repeat: -1,
-                  yoyo: true,
-                  ease: 'sine.inOut',
-                  delay: 0.1 + i * 0.12,
-                });
-              });
-            }
-          },
+          defaults: { ease: 'power2.out' }
         });
 
-        tl.fromTo(badgeRef.current, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.45 })
+        tl.fromTo(badgeRef.current, { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.3 })
           .fromTo(
             ['.gs-char-think', '.gs-char-2x', '.gs-char-create'],
-            { yPercent: 120, opacity: 0 },
-            { yPercent: 0, opacity: 1, duration: 0.6, stagger: 0.025, ease: 'power4.out' },
-            '-=0.25'
+            { yPercent: 50, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.4, stagger: 0.015, ease: 'power3.out' },
+            '-=0.15'
           )
-          .fromTo('.gs-tagline-item', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, stagger: 0.05 }, '-=0.35')
-          .fromTo(ctaRef.current, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45 }, '-=0.3')
-          .fromTo(personRef.current, { opacity: 0, y: 24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7 }, '-=0.35')
-          // All 6 mobile floating service pills reveal with stagger
+          .fromTo('.gs-tagline-item', { yPercent: 50, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.3, stagger: 0.03 }, '-=0.2')
+          .fromTo(ctaRef.current, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3 }, '-=0.15')
+          .fromTo(personRef.current, { y: 12, scale: 0.98 }, { y: 0, scale: 1, duration: 0.45 }, '-=0.25')
           .fromTo(
             '.mobile-floating-pill',
-            { opacity: 0, scale: 0.75, y: 12 },
-            { opacity: 1, scale: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'back.out(1.5)' },
-            '-=0.45'
+            { opacity: 0, scale: 0.85, y: 8 },
+            { opacity: 1, scale: 1, y: 0, duration: 0.35, stagger: 0.04, ease: 'back.out(1.2)' },
+            '-=0.3'
           )
           .fromTo(
             mobileServicesRef.current,
-            { opacity: 0, y: 14 },
-            { opacity: 1, y: 0, duration: 0.5 },
-            '-=0.25'
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.35 },
+            '-=0.2'
           );
       });
 

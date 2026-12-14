@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { serviceData } from '../utils/constant/serviceData';
+import SEO from '../component/common/SEO';
 
 import ServiceHero from '../component/services/ServiceHero';
 import ServiceBestWork from '../component/services/ServiceBestWork';
@@ -78,21 +78,9 @@ export const ServicePage = () => {
     return <Navigate to="/" replace />;
   }
 
-  const pageTitle = data?.seo?.title || `${data?.title} | Premium Digital Agency | Think2xCreate`;
-  const pageDescription = data?.seo?.description || data?.description;
-  const canonicalUrl = `https://think2xcreate.com/services/${serviceId}`;
-
   return (
     <div className="min-h-screen bg-white text-gray-800 selection:bg-yellow-200 selection:text-gray-900 overflow-x-hidden">
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDescription} />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={pageDescription} />
-        <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:type" content="website" />
-      </Helmet>
+      <SEO dynamicData={{ service: data, faqs: data.faqs }} />
 
       <AnimatePresence mode="wait">
         <motion.div

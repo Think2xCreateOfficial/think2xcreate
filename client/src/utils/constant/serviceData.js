@@ -15,9 +15,11 @@ export const serviceData = {
     slug: "website-development",
     title: "Website Development",
     highlightedTitle: "Website Development",
+    heroH1: "Website Development Company in Tirunelveli",
     seo: {
-      title: "Website Development Services | Think2xCreate",
-      description: "High-performance websites that not only look stunning but also convert visitors into loyal customers."
+      title: "Website Development Company in Tirunelveli | Think2xCreate",
+      description: "Looking for a top website development company in Tirunelveli? Think2xCreate builds custom, mobile-first, blazing-fast websites optimized for conversions and Google rankings.",
+      keywords: "website development company in Tirunelveli, web design company in Tirunelveli, website development agency in Tirunelveli, best web design company in Tirunelveli, web designer Tirunelveli"
     },
     subtitle: "High-Performance Websites That Drive Real Business Growth.",
     description: "We merge breathtaking bespoke aesthetics with blazing-fast React engineering. Our websites don't just look stunning — they are customized sales funnels optimized to load in milliseconds and turn casual traffic into paying clients.",
@@ -70,9 +72,11 @@ export const serviceData = {
     slug: "meta-ads-management",
     title: "Meta Ads Management",
     highlightedTitle: "Meta Ads Management",
+    heroH1: "Meta Ads Management Services in Tirunelveli",
     seo: {
-      title: "Meta Ads Management Services | Think2xCreate",
-      description: "Smarter Ads. Better Results. Real Growth. Data-driven Facebook and Instagram ad campaigns that return high ROAS."
+      title: "Meta Ads Management Services in Tirunelveli & Tamil Nadu | Think2xCreate",
+      description: "Scale your revenue with high-ROAS Meta Ads management services. We build, target, and optimize Facebook & Instagram ad campaigns for measurable lead generation in Tirunelveli.",
+      keywords: "Meta Ads management services, meta ads management, meta ads services, social media ads management, Facebook ads agency Tirunelveli, Instagram ads manager Tamil Nadu"
     },
     subtitle: "Smarter Ads. Better Results. Real Growth.",
     description: "We create, manage and optimize high-performing Meta ad campaigns that generate quality leads, increase sales and maximize return on investment for your business.",
@@ -124,9 +128,11 @@ export const serviceData = {
     slug: "social-media-management",
     title: "Social Media Management",
     highlightedTitle: "Social Media Management",
+    heroH1: "Social Media Marketing Company in Tirunelveli",
     seo: {
-      title: "Social Media Management Services | Think2xCreate",
-      description: "Build Engagement. Grow Community. Drive Real Results. Turn your social media into a powerful growth engine."
+      title: "Social Media Marketing Company in Tirunelveli | Think2xCreate",
+      description: "Build authority and engaged communities with Think2xCreate, a premier social media marketing company in Tirunelveli. Creative short-form reels, brand strategy, and consistency.",
+      keywords: "social media marketing company in Tirunelveli, social media marketing company tirunelveli, social media agency Tamil Nadu, Instagram marketing Tirunelveli"
     },
     subtitle: "Build Engagement. Grow Community. Drive Real Results.",
     description: "We create scroll-stopping content, build meaningful connections, and turn your social media into a powerful growth engine for your brand.",
@@ -178,9 +184,11 @@ export const serviceData = {
     slug: "photo-video-editing",
     title: "Photo & Video Editing",
     highlightedTitle: "Photo & Video Editing",
+    heroH1: "Photo & Video Editing Services in Tirunelveli",
     seo: {
-      title: "Photo & Video Editing Services | Think2xCreate",
-      description: "Cinematic Visuals That Command Instant Attention. Elite post-production and high-tempo edits."
+      title: "Photo & Video Editing Services in Tirunelveli | Think2xCreate",
+      description: "High-tempo vertical Reels, commercial promo video editing, color grading, and commercial poster design. Professional post-production for brands in Tirunelveli and Tamil Nadu.",
+      keywords: "video editing services Tirunelveli, photo and video editing Tamil Nadu, Reels editing agency, product photography Tirunelveli, commercial video post production"
     },
     subtitle: "Cinematic Visuals That Command Instant Attention.",
     description: "In the attention economy, poor visuals are fatal. We deliver elite-level post-production, high-tempo social editing, cinematic grading, and commercial retouching designed to make your brand hyper-luxurious.",

@@ -15,6 +15,14 @@ if (typeof window !== 'undefined') {
 export const pushDataLayer = (payload) => {
   if (typeof window === 'undefined') return;
 
+  // Safeguard against localhost / preview environment analytics pollution
+  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname.endsWith('.vercel.app')) {
+    if (import.meta.env.DEV) {
+      console.log('[Dev Analytics Event]', payload);
+    }
+    return;
+  }
+
   try {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(payload);

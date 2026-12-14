@@ -17,55 +17,58 @@ export const ROUTES = {
 export const routeMetadata = {
   [ROUTES.HOME]: {
     title: 'Digital Marketing Agency in Tirunelveli | Think2xCreate',
-    description: 'Think2xCreate helps Tamil Nadu businesses grow with Meta Ads, web development, SEO, and video editing in Tirunelveli and Tamil Nadu.',
-    canonical: 'https://think2xcreate.com',
-    keywords: 'Digital Marketing Agency in Tirunelveli, Website Development in Tirunelveli, SEO Agency in Tirunelveli, Meta Ads Tirunelveli',
+    description: 'Think2xCreate is a top digital marketing company in Tirunelveli, Tamil Nadu offering high-converting Website Development, Meta & Google Ads, and Social Media Marketing.',
+    canonical: 'https://www.think2xcreate.com/',
+    keywords: 'digital marketing agency in Tirunelveli, digital marketing company in Tirunelveli, website development company in Tirunelveli, web design company in Tirunelveli, Meta Ads management services, social media marketing company in Tirunelveli',
     type: 'website',
-    image: 'https://think2xcreate.com/og_image.png'
+    image: 'https://www.think2xcreate.com/og_image.png'
   },
   [ROUTES.PRIVACY_POLICY]: {
     title: 'Privacy Policy | Think2xCreate – Digital Marketing Agency in Tirunelveli',
-    description: 'Read our privacy policy to understand how Think2xCreate collects, uses, and protects your personal information when you use our services.',
-    canonical: 'https://think2xcreate.com/privacy-policy',
-    keywords: 'privacy policy, data protection, digital marketing privacy, Think2xCreate',
-    type: 'legal'
+    description: 'Read the Think2xCreate privacy policy detailing how we protect your personal information, project data, and analytics cookies.',
+    canonical: 'https://www.think2xcreate.com/privacy-policy',
+    keywords: 'privacy policy, data protection, Think2xCreate privacy, digital agency privacy',
+    type: 'legal',
+    image: 'https://www.think2xcreate.com/og_image.png'
   },
   [ROUTES.TERMS]: {
     title: 'Terms & Conditions | Think2xCreate – Digital Marketing Agency in Tirunelveli',
-    description: 'Review the terms and conditions for using Think2xCreate\'s website and digital marketing services in Tirunelveli, Tamil Nadu.',
-    canonical: 'https://think2xcreate.com/terms',
-    keywords: 'terms and conditions, terms of service, digital marketing terms, Think2xCreate',
-    type: 'legal'
+    description: 'Review our terms of service, engagement policies, and project service agreements for digital marketing and web development in Tamil Nadu.',
+    canonical: 'https://www.think2xcreate.com/terms',
+    keywords: 'terms and conditions, terms of service, Think2xCreate terms',
+    type: 'legal',
+    image: 'https://www.think2xcreate.com/og_image.png'
   },
   [ROUTES.OUR_WORK]: {
-    title: 'Our Works | Think2xCreate – Real Projects, Real Results in Tirunelveli',
-    description: 'Explore our portfolio of completed projects. See how Think2xCreate drives business growth with web development, Meta ads, and social media marketing in Tirunelveli.',
-    canonical: 'https://think2xcreate.com/our-work',
-    keywords: 'Think2xCreate portfolio, digital marketing agency work, website development examples, SEO client results',
+    title: 'Our Work & Case Studies | Think2xCreate – Digital Agency Tirunelveli',
+    description: 'Explore verified client projects by Think2xCreate across website development, Meta ads, and social media for businesses in Tirunelveli and Tamil Nadu.',
+    canonical: 'https://www.think2xcreate.com/our-work',
+    keywords: 'Think2xCreate portfolio, digital marketing agency work Tirunelveli, website development examples, client case studies Tamil Nadu',
     type: 'website',
-    image: 'https://think2xcreate.com/og_image.png'
+    image: 'https://www.think2xcreate.com/og_image.png'
   },
   [ROUTES.SERVICE_DETAIL]: {
-    title: 'Premium Digital Marketing Services | Think2xCreate',
-    description: 'Discover our premium digital marketing and development services. We help businesses in Tirunelveli and Tamil Nadu achieve 2x growth.',
-    canonical: 'https://think2xcreate.com/services',
-    keywords: 'digital marketing services, website development, SEO services, Meta Ads',
+    title: 'Digital Marketing & Web Development Services | Think2xCreate',
+    description: 'Explore full-suite digital marketing services: Website Development, Meta Ads Management, Social Media Marketing, and Video Editing in Tirunelveli.',
+    canonical: 'https://www.think2xcreate.com/services/website-development',
+    keywords: 'digital marketing services Tirunelveli, website development company, Meta Ads management, social media marketing',
     type: 'service',
-    image: 'https://think2xcreate.com/og_image.png'
+    image: 'https://www.think2xcreate.com/og_image.png'
   },
   [ROUTES.CONTACT]: {
     title: 'Contact Think2xCreate | Digital Marketing Agency in Tirunelveli',
-    description: 'Contact Think2xCreate digital marketing agency in Tirunelveli, Tamil Nadu. Book a free growth consultation for website development, Meta Ads, SEO, and video marketing.',
-    canonical: 'https://think2xcreate.com/contact',
-    keywords: 'contact Think2xCreate, digital marketing agency Tirunelveli contact, web development quote Tirunelveli',
+    description: 'Get in touch with Think2xCreate in Tirunelveli, Tamil Nadu. Book a free consultation for website development, Meta Ads, SEO, and social growth.',
+    canonical: 'https://www.think2xcreate.com/contact',
+    keywords: 'contact Think2xCreate, digital marketing agency Tirunelveli contact, web design inquiry Tirunelveli',
     type: 'website',
-    image: 'https://think2xcreate.com/og_image.png'
+    image: 'https://www.think2xcreate.com/og_image.png'
   },
   [ROUTES.NOT_FOUND]: {
     title: '404 - Page Not Found | Think2xCreate',
-    description: 'The page you are looking for could not be found. Explore our digital marketing services in Tirunelveli, Tamil Nadu.',
-    canonical: 'https://think2xcreate.com',
-    type: 'website'
+    description: 'The page you are looking for does not exist. Explore our digital marketing and web development services in Tirunelveli, Tamil Nadu.',
+    canonical: 'https://www.think2xcreate.com/',
+    type: 'website',
+    image: 'https://www.think2xcreate.com/og_image.png'
   }
 };
 
@@ -76,11 +79,12 @@ export const getMetadata = (path, dynamicData = null) => {
   // Handle dynamic service metadata
   if (path === ROUTES.SERVICE_DETAIL && dynamicData?.service) {
     return {
-      title: dynamicData.service.seo?.title || `${dynamicData.service.title} | Think2xCreate – Premium Digital Agency in Tirunelveli`,
+      title: dynamicData.service.seo?.title || `${dynamicData.service.title} | Think2xCreate – Digital Agency in Tirunelveli`,
       description: dynamicData.service.seo?.description || dynamicData.service.description,
-      canonical: `https://think2xcreate.com/services/${dynamicData.service.id}`,
+      canonical: `https://www.think2xcreate.com/services/${dynamicData.service.id}`,
       keywords: dynamicData.service.seo?.keywords || dynamicData.service.keywords,
-      type: 'service'
+      type: 'service',
+      image: dynamicData.service.heroImages?.desktop || 'https://www.think2xcreate.com/og_image.png'
     };
   }
   

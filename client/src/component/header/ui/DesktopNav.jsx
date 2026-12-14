@@ -59,6 +59,9 @@ function DesktopNav({ content, styles }) {
           const isDropdownOpen = activeDropdown === link.id;
           
           if (hasSubLinks) {
+            const isParentActive =
+              link.label === 'Services' && location.pathname.startsWith('/services');
+
             return (
               <div 
                 key={link.id} 
@@ -67,8 +70,11 @@ function DesktopNav({ content, styles }) {
                 onMouseLeave={() => setActiveDropdown(null)}
               >
                 <button
+                  type="button"
                   onClick={(e) => handleNavLinkClick(e, link)}
-                  className={`${styles.navLink} flex items-center gap-1.5 focus:outline-none cursor-pointer`}
+                  className={`${styles.navLink} flex items-center gap-1.5 focus:outline-none cursor-pointer ${
+                    isParentActive ? 'border-b-2 border-yellow-400 rounded-none text-gray-900 pb-1.5' : ''
+                  }`}
                   aria-expanded={isDropdownOpen}
                 >
                   <span>{link.label}</span>
@@ -87,19 +93,26 @@ function DesktopNav({ content, styles }) {
                     >
                       <div className="absolute inset-0 bg-gradient-to-br from-white/30 to-transparent pointer-events-none rounded-2xl" />
                       
-                      {link.subLinks.map((subLink) => (
-                        <Link
-                          key={subLink.id}
-                          to={subLink.href}
-                          onClick={() => setActiveDropdown(null)}
-                          className="flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-700 hover:text-yellow-950 hover:bg-yellow-500/10 rounded-xl transition-all duration-200 outline-none"
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center flex-shrink-0">
-                            {getSubLinkIcon(subLink.label)}
-                          </div>
-                          <span>{subLink.label}</span>
-                        </Link>
-                      ))}
+                      {link.subLinks.map((subLink) => {
+                        const isSubActive = location.pathname === subLink.href;
+                        return (
+                          <Link
+                            key={subLink.id}
+                            to={subLink.href}
+                            onClick={() => setActiveDropdown(null)}
+                            className={`flex items-center gap-3 px-4 py-3 text-xs font-bold rounded-xl transition-all duration-200 outline-none ${
+                              isSubActive
+                                ? 'bg-yellow-500/15 text-yellow-950 font-black'
+                                : 'text-gray-700 hover:text-yellow-950 hover:bg-yellow-500/10'
+                            }`}
+                          >
+                            <div className="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center flex-shrink-0">
+                              {getSubLinkIcon(subLink.label)}
+                            </div>
+                            <span>{subLink.label}</span>
+                          </Link>
+                        );
+                      })}
                     </motion.div>
                   )}
                 </AnimatePresence>

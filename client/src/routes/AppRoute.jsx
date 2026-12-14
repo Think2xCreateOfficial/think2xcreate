@@ -44,7 +44,10 @@ function AppRoute() {
                   path={ROUTES.OUR_WORK} 
                   element={<OurWorkPage />} 
                 />
-                {/* Canonical alias routes */}
+                <Route
+                  path="/services"
+                  element={<Navigate to="/services/website-development" replace />}
+                />
                 <Route
                   path="/our-works"
                   element={<Navigate to={ROUTES.OUR_WORK} replace />}

@@ -2,7 +2,7 @@ function AuditHeader({ content, styles }) {
   return (
     <div className={styles.header}>
       <span className={styles.badge}>{content.badge.text}</span>
-      <h1 className={styles.headline}>
+      <h2 className={styles.headline}>
         {content.headline.prefix}{" "}
         <span className={styles.highlight}>
           {content.headline.highlight}
@@ -11,7 +11,7 @@ function AuditHeader({ content, styles }) {
           </svg>
         </span>
         {content.headline.suffix}
-      </h1>
+      </h2>
       <p className={styles.subtext}>{content.subtext}</p>
     </div>
   );

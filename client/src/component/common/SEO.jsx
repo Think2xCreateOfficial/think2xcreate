@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { getMetadata, ROUTES } from '../../config/routes.config';
 
-function SEO({ customMetadata, dynamicData }) {
+function SEO({ customMetadata, dynamicData, title, description, canonical, keywords, type, image }) {
   const location = useLocation();
   const currentPath = location.pathname;
   
@@ -23,72 +23,207 @@ function SEO({ customMetadata, dynamicData }) {
     matchedRoute = ROUTES.HOME;
   }
   
-  const metadata = customMetadata || getMetadata(matchedRoute, dynamicData);
-  const canonicalUrl = metadata.canonical || `https://think2xcreate.com${currentPath}`;
+  const mergedDynamicData = {
+    ...(dynamicData || {}),
+    ...(title && { title }),
+    ...(description && { description }),
+    ...(canonical && { canonical }),
+    ...(keywords && { keywords }),
+    ...(type && { type }),
+    ...(image && { image }),
+  };
+
+  const metadata = customMetadata || getMetadata(matchedRoute, mergedDynamicData);
+  const canonicalUrl = metadata.canonical || `https://www.think2xcreate.com${currentPath === '/' ? '/' : currentPath}`;
   
-  // Base Schema.org JSON-LD (ProfessionalService / LocalBusiness for Tirunelveli ranking)
+  // Base Schema.org JSON-LD (ProfessionalService & LocalBusiness for Tirunelveli & Tamil Nadu local ranking)
   const baseSchema = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": ["ProfessionalService", "LocalBusiness"],
+    "@id": "https://www.think2xcreate.com/#organization",
     "name": "Think2xCreate",
-    "alternateName": "Think2xCreate Digital Marketing Agency Tirunelveli",
-    "url": "https://think2xcreate.com",
-    "logo": "https://think2xcreate.com/logo-dark.png",
-    "image": "https://think2xcreate.com/og_image.png",
-    "description": "Top digital marketing agency in Tirunelveli specializing in Meta Ads, high-converting website development, SEO, and short-form video editing.",
+    "alternateName": [
+      "Think2xCreate Digital Marketing Agency",
+      "Think2xCreate Tirunelveli",
+      "Think2xCreate Web Development"
+    ],
+    "url": "https://www.think2xcreate.com/",
+    "logo": "https://www.think2xcreate.com/logo-dark.png",
+    "image": "https://www.think2xcreate.com/og_image.png",
+    "description": "Leading digital marketing agency in Tirunelveli specializing in Meta Ads management, high-converting website development, SEO, and short-form video editing for businesses across Tamil Nadu.",
     "telephone": "+917825962962",
+    "email": "think2xcreate@gmail.com",
     "priceRange": "₹₹",
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "Pattamadai",
       "addressLocality": "Tirunelveli",
       "addressRegion": "Tamil Nadu",
+      "postalCode": "627453",
       "addressCountry": "IN"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 8.7139,
-      "longitude": 77.7567
+      "latitude": 8.6636591,
+      "longitude": 77.597278
     },
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       "opens": "09:00",
-      "closes": "19:00"
+      "closes": "20:00"
     },
     "sameAs": [
       "https://www.instagram.com/think2xcreate",
-      "https://www.facebook.com/think2xcreate"
+      "https://www.facebook.com/think2xcreate",
+      "https://in.linkedin.com/company/think2xcreate"
     ],
     "areaServed": [
-      "Tirunelveli",
-      "Chennai",
-      "Coimbatore",
-      "Madurai",
-      "Salem",
-      "Trichy",
-      "Tamil Nadu"
+      { "@type": "City", "name": "Tirunelveli" },
+      { "@type": "City", "name": "Chennai" },
+      { "@type": "City", "name": "Coimbatore" },
+      { "@type": "City", "name": "Madurai" },
+      { "@type": "City", "name": "Salem" },
+      { "@type": "City", "name": "Trichy" },
+      { "@type": "AdministrativeArea", "name": "Tamil Nadu" },
+      { "@type": "Country", "name": "India" }
     ],
     "contactPoint": [
       {
         "@type": "ContactPoint",
         "telephone": "+91-7825962962",
-        "contactType": "primary customer service",
+        "contactType": "customer service",
         "areaServed": "IN",
         "availableLanguage": ["English", "Tamil"]
       },
       {
         "@type": "ContactPoint",
         "telephone": "+91-7598895709",
-        "contactType": "secondary sales support",
+        "contactType": "sales inquiries",
         "areaServed": "IN",
         "availableLanguage": ["English", "Tamil"]
       }
-    ]
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Think2xCreate Digital Growth Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Website Development",
+            "url": "https://www.think2xcreate.com/services/website-development"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Meta Ads Management",
+            "url": "https://www.think2xcreate.com/services/meta-ads-management"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Social Media Management",
+            "url": "https://www.think2xcreate.com/services/social-media-management"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Photo & Video Editing",
+            "url": "https://www.think2xcreate.com/services/photo-video-editing"
+          }
+        }
+      ]
+    }
   };
 
   const schemaOrgJSONLD = [baseSchema];
+
+  // 1. WebSite Schema (For Sitelinks & Search Engine Interpretation)
+  if (currentPath === '/') {
+    schemaOrgJSONLD.push({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://www.think2xcreate.com/#website",
+      "name": "Think2xCreate",
+      "url": "https://www.think2xcreate.com/",
+      "publisher": {
+        "@id": "https://www.think2xcreate.com/#organization"
+      }
+    });
+  }
+
+  // 2. BreadcrumbList Schema (Hierarchy on Internal Pages)
+  if (currentPath !== '/') {
+    const breadcrumbItems = [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.think2xcreate.com/"
+      }
+    ];
+
+    if (currentPath.startsWith('/services/')) {
+      breadcrumbItems.push({
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": "https://www.think2xcreate.com/services/website-development"
+      });
+      if (dynamicData?.service) {
+        breadcrumbItems.push({
+          "@type": "ListItem",
+          "position": 3,
+          "name": dynamicData.service.title,
+          "item": canonicalUrl
+        });
+      }
+    } else if (currentPath === '/our-work') {
+      breadcrumbItems.push({
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Our Work",
+        "item": "https://www.think2xcreate.com/our-work"
+      });
+    } else if (currentPath === '/contact') {
+      breadcrumbItems.push({
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": "https://www.think2xcreate.com/contact"
+      });
+    } else if (currentPath === '/privacy-policy') {
+      breadcrumbItems.push({
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy Policy",
+        "item": "https://www.think2xcreate.com/privacy-policy"
+      });
+    } else if (currentPath === '/terms') {
+      breadcrumbItems.push({
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms & Conditions",
+        "item": "https://www.think2xcreate.com/terms"
+      });
+    }
+
+    schemaOrgJSONLD.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": breadcrumbItems
+    });
+  }
   
-  // Add ContactPage schema for contact page
+  // 3. ContactPage schema for contact page
   if (currentPath === '/contact') {
     schemaOrgJSONLD.push({
       "@context": "https://schema.org",
@@ -100,25 +235,27 @@ function SEO({ customMetadata, dynamicData }) {
     });
   }
 
-  // Add service schema for service pages
+  // 4. Service schema for individual service pages
   if (metadata.type === 'service' && dynamicData?.service) {
     schemaOrgJSONLD.push({
       "@context": "https://schema.org",
       "@type": "Service",
       "name": dynamicData.service.title,
       "description": metadata.description,
+      "url": canonicalUrl,
       "provider": {
-        "@type": "Organization",
-        "name": "Think2xCreate"
+        "@id": "https://www.think2xcreate.com/#organization"
       },
-      "areaServed": {
-        "@type": "City",
-        "name": "Tirunelveli"
-      }
+      "areaServed": [
+        { "@type": "City", "name": "Tirunelveli" },
+        { "@type": "AdministrativeArea", "name": "Tamil Nadu" },
+        { "@type": "Country", "name": "India" }
+      ],
+      "serviceType": dynamicData.service.title
     });
   }
 
-  // Add FAQPage Schema if faqs provided
+  // 5. FAQPage Schema if faqs provided (Strictly matching visible DOM FAQs)
   if (dynamicData?.faqs && Array.isArray(dynamicData.faqs) && dynamicData.faqs.length > 0) {
     schemaOrgJSONLD.push({
       "@context": "https://schema.org",
@@ -134,7 +271,7 @@ function SEO({ customMetadata, dynamicData }) {
     });
   }
   
-  const ogImage = metadata.image || "https://think2xcreate.com/og_image.png";
+  const ogImage = metadata.image || "https://www.think2xcreate.com/og_image.png";
 
   return (
     <Helmet>
@@ -171,7 +308,7 @@ function SEO({ customMetadata, dynamicData }) {
       {/* Robots */}
       <meta name="robots" content="index, follow" />
       
-      {/* JSON-LD Schema */}
+      {/* JSON-LD Structured Data Schema */}
       <script type="application/ld+json">
         {JSON.stringify(schemaOrgJSONLD)}
       </script>

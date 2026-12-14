@@ -10,7 +10,7 @@ export const footerContent = {
     href: "/",
     image: "/logo-dark.png"
   },
-  description: "Result-driven digital marketing agency serving businesses across Tamil Nadu.",
+  description: "Looking for a reliable digital partner? Start a conversation.",
   links: {
     "Quick Links": [
       { name: "Home", href: "/", isRoute: true },

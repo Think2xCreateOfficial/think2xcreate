@@ -3,18 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     
-    <!-- Google Tag Manager -->
+    <!-- Google Tag Manager (Optimized Non-Blocking Delivery & Localhost Protection) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       (function() {
+        // Prevent local development and preview environments from polluting production analytics
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname.endsWith('.vercel.app')) {
+          return;
+        }
         var gtmId = '%VITE_GTM_ID%';
-        if (gtmId && gtmId !== '' && !gtmId.startsWith('%')) {
+        if (!gtmId || gtmId === '' || gtmId.startsWith('%')) return;
+        var loaded = false;
+        function loadGTM() {
+          if (loaded) return;
+          loaded = true;
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
           new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
           j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
           })(window,document,'script','dataLayer',gtmId);
         }
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(function() { setTimeout(loadGTM, 2500); });
+        } else {
+          setTimeout(loadGTM, 2500);
+        }
+        ['touchstart', 'scroll', 'keydown', 'click'].forEach(function(evt) {
+          window.addEventListener(evt, loadGTM, { once: true, passive: true });
+        });
       })();
     </script>
     <!-- End Google Tag Manager -->
@@ -30,24 +46,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0f172a" />
     
+    <!-- Google Fonts Preconnect & Optimized Font Delivery (Essential Subsets) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;600;700&family=Outfit:wght@600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;600;700&family=Outfit:wght@600;700;800&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;600;700&family=Outfit:wght@600;700;800&display=swap" />
+    </noscript>
+
+    <!-- Preload Hero Centerpiece for Fast LCP -->
+    <link rel="preload" as="image" href="/images/hero-person.webp" type="image/webp" fetchpriority="high" />
+
     <!-- Primary SEO -->
     <title>Digital Marketing Agency in Tirunelveli | Think2xCreate</title>
 
-    <meta name="description" content="Think2xCreate is a digital marketing agency in Tirunelveli offering Meta Ads, website development, and photo/video to help businesses grow in Tamil Nadu." />
+    <meta name="description" content="Think2xCreate is a digital marketing agency in Tirunelveli offering Meta Ads, website development, SEO, and photo/video to help businesses grow in Tamil Nadu." />
 
-    <meta name="keywords" content="digital marketing Tirunelveli, Meta ads agency Tamil Nadu, website development Tirunelveli, product photoshoot Tamil Nadu, social media marketing India" />
+    <meta name="keywords" content="digital marketing agency in Tirunelveli, digital marketing company in Tirunelveli, website development company in Tirunelveli, web design company in Tirunelveli, Meta Ads management services, social media marketing company in Tirunelveli" />
 
     <!-- Canonical -->
-    <link rel="canonical" href="https://think2xcreate.com/" />
+    <link rel="canonical" href="https://www.think2xcreate.com/" />
 
     <!-- Open Graph (WhatsApp, Facebook, LinkedIn, iMessage) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Think2xCreate" />
     <meta property="og:title" content="Think2xCreate | Digital Marketing Agency in Tirunelveli" />
-    <meta property="og:description" content="Grow your business with Meta Ads, professional shoots, and high-converting websites." />
-    <meta property="og:url" content="https://think2xcreate.com/" />
-    <meta property="og:image" content="https://think2xcreate.com/og_image.png" />
-    <meta property="og:image:secure_url" content="https://think2xcreate.com/og_image.png" />
+    <meta property="og:description" content="Grow your business with Meta Ads, high-converting websites, SEO, and professional video editing in Tirunelveli, Tamil Nadu." />
+    <meta property="og:url" content="https://www.think2xcreate.com/" />
+    <meta property="og:image" content="https://www.think2xcreate.com/og_image.png" />
+    <meta property="og:image:secure_url" content="https://www.think2xcreate.com/og_image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -59,8 +87,8 @@
     <meta name="twitter:site" content="@think2xcreate" />
     <meta name="twitter:creator" content="@think2xcreate" />
     <meta name="twitter:title" content="Think2xCreate | Digital Marketing Agency in Tirunelveli" />
-    <meta name="twitter:description" content="Grow your business with Meta Ads, professional shoots, and high-converting websites." />
-    <meta name="twitter:image" content="https://think2xcreate.com/og_image.png" />
+    <meta name="twitter:description" content="Grow your business with Meta Ads, high-converting websites, SEO, and professional video editing in Tirunelveli, Tamil Nadu." />
+    <meta name="twitter:image" content="https://www.think2xcreate.com/og_image.png" />
     <meta name="twitter:image:alt" content="Think2xCreate | Digital Marketing Agency in Tirunelveli" />
   </head>
   <body>
@@ -70,14 +98,49 @@
       height="0" width="0" style="display:none;visibility:hidden"></iframe>
     </noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <div id="root"></div>
+    <div id="root">
+      <!-- Semantic Static Fallback for Search Engine Crawlers (Off-Screen Inline Guard) -->
+      <header style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+        <h1>Think2xCreate — Digital Marketing Agency in Tirunelveli, Tamil Nadu</h1>
+        <p>Top-rated digital marketing agency and website development company in Tirunelveli offering high-converting Web Development, Meta Ads Management, SEO, Social Media Marketing, and Photo/Video Editing across Tamil Nadu.</p>
+        <p>Contact: +91 7825962962 | Email: think2xcreate@gmail.com | Location: Pattamadai, Tirunelveli, Tamil Nadu – 627453, India</p>
+        <nav aria-label="Quick Navigation">
+          <a href="/">Home</a>
+          <a href="/services/website-development">Website Development</a>
+          <a href="/services/meta-ads-management">Meta Ads Management</a>
+          <a href="/services/social-media-management">Social Media Management</a>
+          <a href="/services/photo-video-editing">Photo & Video Editing</a>
+          <a href="/our-work">Our Work</a>
+          <a href="/contact">Contact</a>
+        </nav>
+      </header>
+
+      <!-- Phase 9: Think2xCreate Branded Infinity SVG Initial Loader (Exact Supplied Path & Keyframes, Zero-Dependency) -->
+      <div id="initial-page-loader" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background-color:#FFFCF5;font-family:system-ui,-apple-system,sans-serif;color:#111827;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <svg style="width:220px;height:110px;" preserveAspectRatio="xMidYMid meet" viewBox="0 0 187.3 93.7" aria-hidden="true">
+            <path d="M93.9,46.4c9.3,9.5,13.8,17.9,23.5,17.9s17.5-7.8,17.5-17.5s-7.8-17.6-17.5-17.5c-9.7,0.1-13.3,7.2-22.1,17.1 c-8.9,8.8-15.7,17.9-25.4,17.9s-17.5-7.8-17.5-17.5s7.8-17.5,17.5-17.5S86.2,38.6,93.9,46.4z" stroke-miterlimit="10" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.5" fill="none" id="t2xc-init-outline" stroke="#FFC400" />
+            <path d="M93.9,46.4c9.3,9.5,13.8,17.9,23.5,17.9s17.5-7.8,17.5-17.5s-7.8-17.6-17.5-17.5c-9.7,0.1-13.3,7.2-22.1,17.1 c-8.9,8.8-15.7,17.9-25.4,17.9s-17.5-7.8-17.5-17.5s7.8-17.5,17.5-17.5S86.2,38.6,93.9,46.4z" stroke-miterlimit="10" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.5" stroke="#111827" fill="none" opacity="0.12" />
+          </svg>
+          <div style="font-size:18px;font-weight:900;letter-spacing:-0.4px;color:#111827;text-align:center;">
+            Think<span style="color:#FFC400;">2x</span>Create
+          </div>
+        </div>
+        <style>
+          #t2xc-init-outline{stroke-dasharray:2.42777px,242.77666px;stroke-dashoffset:0;-webkit-animation:t2xcInitInfAnim 1.6s linear infinite;animation:t2xcInitInfAnim 1.6s linear infinite}
+          @-webkit-keyframes t2xcInitInfAnim{12.5%{stroke-dasharray:33.98873px,242.77666px;stroke-dashoffset:-26.70543px}43.75%{stroke-dasharray:84.97183px,242.77666px;stroke-dashoffset:-84.97183px}100%{stroke-dasharray:2.42777px,242.77666px;stroke-dashoffset:-240.34889px}}
+          @keyframes t2xcInitInfAnim{12.5%{stroke-dasharray:33.98873px,242.77666px;stroke-dashoffset:-26.70543px}43.75%{stroke-dasharray:84.97183px,242.77666px;stroke-dashoffset:-84.97183px}100%{stroke-dasharray:2.42777px,242.77666px;stroke-dashoffset:-240.34889px}}
+          @media (prefers-reduced-motion:reduce){#t2xc-init-outline{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
+        </style>
+      </div>
+    </div>
     <noscript>
       <header>
-        <h1>Think2xCreate — Digital Marketing Agency in Tirunelveli, Tamil Nadu</h1>
+        <h2>Think2xCreate — Digital Marketing Agency in Tirunelveli, Tamil Nadu</h2>
         <p>Top-rated digital marketing company in Tirunelveli offering Meta & Google Ads, high-converting Website Development, SEO optimization, Social Media Management, and short-form Reels & Video editing.</p>
-        <p>Contact: +91 7825962962 | Email: hello@think2xcreate.com | Location: Tirunelveli, Tamil Nadu, India</p>
+        <p>Contact: +91 7825962962 | Email: think2xcreate@gmail.com | Location: Tirunelveli, Tamil Nadu, India</p>
       </header>
     </noscript>
-    <script type="module" src="./src/main.jsx"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -16,6 +16,9 @@ export const BrandLogo = ({ project, className = '', isLarge = false }) => {
       <img
         src={logo}
         alt={`${brandName} logo`}
+        width={isLarge ? 80 : 50}
+        height={isLarge ? 80 : 50}
+        loading="lazy"
         className={`object-contain transition-all duration-300 ${
           className || (isLarge ? 'max-w-[75%] max-h-[75%]' : 'max-w-[70%] max-h-[70%]')
         }`}

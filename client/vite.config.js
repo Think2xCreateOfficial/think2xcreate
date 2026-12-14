@@ -11,9 +11,7 @@ export default defineConfig({
         target: 'http://localhost:5000',
         changeOrigin: true,
       },
-    },
-    allowedHosts: true,
-    host: true,
+    }
   },
   css: {
     transformer: 'esbuild',
@@ -27,16 +25,25 @@ export default defineConfig({
       },
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/jspdf')) {
+          const normalizedId = id.replace(/\\/g, '/');
+          if (normalizedId.includes('node_modules/jspdf')) {
             return 'vendor-jspdf';
           }
-          if (id.includes('node_modules/framer-motion')) {
+          if (normalizedId.includes('node_modules/framer-motion')) {
             return 'vendor-framer';
           }
-          if (id.includes('node_modules/lucide-react') || id.includes('node_modules/react-icons')) {
+          if (normalizedId.includes('node_modules/gsap')) {
+            return 'vendor-gsap';
+          }
+          if (normalizedId.includes('node_modules/lucide-react') || normalizedId.includes('node_modules/react-icons')) {
             return 'vendor-icons';
           }
-          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router-dom')) {
+          if (
+            normalizedId.includes('node_modules/react') ||
+            normalizedId.includes('node_modules/react-dom') ||
+            normalizedId.includes('node_modules/react-router-dom') ||
+            normalizedId.includes('node_modules/react-helmet-async')
+          ) {
             return 'vendor-react';
           }
         }
